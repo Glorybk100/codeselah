@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { POSTS } from "@/lib/posts";
+import { getAllPosts } from "@/lib/posts";
 import Shot from "@/components/ui/Shot";
 import Pill from "@/components/ui/Pill";
 
@@ -10,7 +10,8 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-  const featured = POSTS.find((p) => p.featured) ?? POSTS[0];
+  const posts = getAllPosts();
+  const featured = posts.find((p) => p.featured) ?? posts[0];
 
   return (
     <main>
@@ -36,7 +37,7 @@ export default function BlogPage() {
                 {featured.title}
               </h2>
               <div className="flex flex-wrap items-center gap-3.5 text-sm text-muted">
-                <span>{featured.date}</span>
+                <span>{featured.dateLabel}</span>
                 <span>·</span>
                 <span>{featured.readTime}</span>
               </div>
@@ -53,13 +54,13 @@ export default function BlogPage() {
             <h2 className="m-0 font-serif text-[44px] font-bold leading-[1.02] md:text-[72px]">Latest</h2>
           </div>
           <div className="flex flex-col">
-            {POSTS.map((p) => (
+            {posts.map((p) => (
               <Link
                 key={p.slug}
                 href={`/blog/${p.slug}`}
                 className="group grid grid-cols-[1fr_24px] items-center gap-2 border-t border-ink/[.12] py-6 md:grid-cols-[140px_1fr_140px_30px] md:gap-6"
               >
-                <span className="hidden text-muted md:block">{p.date}</span>
+                <span className="hidden text-muted md:block">{p.dateLabel}</span>
                 <h4 className="m-0 font-serif text-[26px] font-bold leading-[1.05] md:text-[36px]">{p.title}</h4>
                 <span className="hidden md:block">
                   <Pill soft>{p.tag}</Pill>

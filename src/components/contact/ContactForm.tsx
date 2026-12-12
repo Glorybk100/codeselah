@@ -9,9 +9,13 @@ const field =
   "rounded-[14px] border border-ink/[.14] bg-white px-[18px] py-4 text-[15px] outline-none transition-shadow placeholder:text-[#9A90AA] focus:border-lilac-num focus:shadow-[0_0_0_3px_rgba(217,204,255,.6)]";
 const label = "text-[13px] font-bold tracking-[.06em]";
 
+type Status = "idle" | "sending" | "sent" | "error";
+
 export default function ContactForm() {
   const [need, setNeed] = useState("Web app");
   const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
+  const [errorMsg, setErrorMsg] = useState("");
 
   const copy = async () => {
     try {
@@ -21,11 +25,39 @@ export default function ContactForm() {
     } catch {}
   };
 
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === "sending") return;
+    const data = new FormData(e.currentTarget);
+    setStatus("sending");
+    setErrorMsg("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: data.get("name"),
+          email: data.get("email"),
+          message: data.get("message"),
+          need,
+        }),
+      });
+      if (!res.ok) {
+        const j = await res.json().catch(() => ({}));
+        throw new Error(j.error ?? "Something went wrong.");
+      }
+      setStatus("sent");
+      e.currentTarget.reset();
+    } catch (err) {
+      setStatus("error");
+      setErrorMsg(err instanceof Error ? err.message : "Something went wrong.");
+    }
+  };
+
   return (
     <div className="flex w-full flex-col items-center gap-8">
       <div className="w-full max-w-[720px] rounded-[24px] border border-ink/[.05] bg-white p-7 shadow-[0_18px_50px_rgba(46,31,71,.07)] md:p-10">
-        {/* UI only for now — wiring to the Resend route handler comes next */}
-        <form className="flex flex-col gap-[18px]" onSubmit={(e) => e.preventDefault()}>
+        <form className="flex flex-col gap-[18px]" onSubmit={submit}>
           <div className="grid gap-4 md:grid-cols-2">
             <div className="flex flex-col gap-2">
               <label className={label} htmlFor="name">NAME</label>
@@ -67,12 +99,24 @@ export default function ContactForm() {
             />
           </div>
 
-          <button
-            type="submit"
-            className="inline-flex items-center gap-2 self-start rounded-full bg-pink px-6 py-3.5 text-[15px] font-bold text-ink"
-          >
-            Send message →
-          </button>
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className="inline-flex items-center gap-2 self-start rounded-full bg-pink px-6 py-3.5 text-[15px] font-bold text-ink disabled:opacity-60"
+            >
+              {status === "sending"
+                ? "Sending…"
+                : status === "sent"
+                  ? "Sent — thank you!"
+                  : "Send message →"}
+            </button>
+            {status === "error" && (
+              <span className="text-[13px] text-pink" role="alert">
+                {errorMsg}
+              </span>
+            )}
+          </div>
         </form>
       </div>
 

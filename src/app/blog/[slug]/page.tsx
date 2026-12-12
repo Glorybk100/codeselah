@@ -1,27 +1,34 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import { POSTS, getPost } from "@/lib/posts";
+import { MDXRemote } from "next-mdx-remote/rsc";
+import rehypeSlug from "rehype-slug";
+import { getAllPosts, getPost, getPostSlugs, getHeadings } from "@/lib/posts";
 import Shot from "@/components/ui/Shot";
 import Pill from "@/components/ui/Pill";
 import PostBody from "@/components/blog/PostBody";
+import { mdxComponents } from "@/components/blog/mdxComponents";
 
 export function generateStaticParams() {
-  return POSTS.map((p) => ({ slug: p.slug }));
+  return getPostSlugs().map((slug) => ({ slug }));
 }
 
-export const metadata: Metadata = {
-  title: "Notes · Glory",
-  description: "A note on building, AI and freelancing.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) return { title: "Notes · Glory" };
+  return { title: `${post.title} · Glory`, description: post.excerpt };
+}
 
 export default function BlogPostPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  // The param-dependent article is wrapped in Suspense so the route keeps an
-  // instant static shell under cacheComponents while the content streams.
   return (
     <main>
       <Suspense fallback={<div className="min-h-[60vh]" />}>
@@ -33,8 +40,11 @@ export default function BlogPostPage({
 
 async function Article({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = getPost(slug) ?? POSTS[0];
-  const more = POSTS.filter((p) => p.slug !== post.slug).slice(0, 2);
+  const post = getPost(slug) ?? getAllPosts()[0];
+  const headings = getHeadings(post.content);
+  const more = getAllPosts()
+    .filter((p) => p.slug !== post.slug)
+    .slice(0, 2);
 
   return (
     <>
@@ -48,7 +58,7 @@ async function Article({ params }: { params: Promise<{ slug: string }> }) {
           <div className="flex flex-wrap items-center gap-3.5 text-sm text-muted">
             <span>Glory</span>
             <span>·</span>
-            <span>{post.date}</span>
+            <span>{post.dateLabel}</span>
             <span>·</span>
             <span>{post.readTime}</span>
           </div>
@@ -59,7 +69,13 @@ async function Article({ params }: { params: Promise<{ slug: string }> }) {
       {/* Body */}
       <section className="px-5 py-[60px] md:px-10 md:py-[88px]">
         <div className="mx-auto max-w-[1200px]">
-          <PostBody />
+          <PostBody headings={headings}>
+            <MDXRemote
+              source={post.content}
+              components={mdxComponents}
+              options={{ mdxOptions: { rehypePlugins: [rehypeSlug] } }}
+            />
+          </PostBody>
         </div>
       </section>
 
@@ -81,7 +97,7 @@ async function Article({ params }: { params: Promise<{ slug: string }> }) {
                 href={`/blog/${p.slug}`}
                 className="group grid grid-cols-[1fr_24px] items-center gap-2 border-t border-ink/[.12] py-6 md:grid-cols-[140px_1fr_140px_30px] md:gap-6"
               >
-                <span className="hidden text-muted md:block">{p.date}</span>
+                <span className="hidden text-muted md:block">{p.dateLabel}</span>
                 <h4 className="m-0 font-serif text-[26px] font-bold leading-[1.05] md:text-[36px]">
                   {p.title}
                 </h4>

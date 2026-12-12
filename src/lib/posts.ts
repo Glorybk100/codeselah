@@ -1,49 +1,82 @@
-// Placeholder blog data. Replaced by an MDX reader (content/blog/*.mdx) later.
-export type Post = {
+// Server-only: reads the blog MDX files in content/blog with their frontmatter.
+// (Imported only by server components / route handlers.)
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
+
+const BLOG_DIR = path.join(process.cwd(), "content", "blog");
+
+export type PostMeta = {
   slug: string;
   title: string;
-  date: string;
+  date: string; // ISO
+  dateLabel: string; // e.g. "Dec 2026"
   tag: string;
   readTime: string;
   excerpt: string;
+  cover?: string;
   featured?: boolean;
 };
 
-export const POSTS: Post[] = [
-  {
-    slug: "ai-importer-messy-data",
-    title: "What building an AI importer taught me about messy data",
-    date: "Dec 2026",
-    tag: "AI",
-    readTime: "6 min read",
-    excerpt:
-      "Coaches send training plans in every shape you can imagine. Here's how I taught software to read them.",
-    featured: true,
-  },
-  {
-    slug: "scope-a-web-app-in-one-call",
-    title: "How I scope a web app in one call",
-    date: "Nov 2026",
-    tag: "Process",
-    readTime: "4 min read",
-    excerpt: "The questions I ask to turn a vague idea into a clear plan.",
-  },
-  {
-    slug: "pricing-calculator-logic",
-    title: "Pricing calculators: the logic behind a good quote",
-    date: "Oct 2026",
-    tag: "Build",
-    readTime: "5 min read",
-    excerpt: "Turning a few questions into a clear, accurate number.",
-  },
-  {
-    slug: "nextjs-supabase-starter",
-    title: "Next.js + Supabase: my starter setup",
-    date: "Sep 2026",
-    tag: "Code",
-    readTime: "7 min read",
-    excerpt: "The stack I reach for when I want to move fast without regret.",
-  },
-];
+export type Post = PostMeta & { content: string };
 
-export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug);
+const label = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+
+function read(slug: string): Post {
+  const raw = fs.readFileSync(path.join(BLOG_DIR, `${slug}.mdx`), "utf8");
+  const { data, content } = matter(raw);
+  const date = new Date(data.date).toISOString();
+  return {
+    slug,
+    title: data.title,
+    date,
+    dateLabel: label(date),
+    tag: data.tag,
+    readTime: data.readTime,
+    excerpt: data.excerpt ?? "",
+    cover: data.cover,
+    featured: data.featured ?? false,
+    content,
+  };
+}
+
+export function getAllPosts(): Post[] {
+  return fs
+    .readdirSync(BLOG_DIR)
+    .filter((f) => f.endsWith(".mdx"))
+    .map((f) => read(f.replace(/\.mdx$/, "")))
+    .sort((a, b) => (a.date < b.date ? 1 : -1));
+}
+
+export function getPostSlugs(): string[] {
+  return fs
+    .readdirSync(BLOG_DIR)
+    .filter((f) => f.endsWith(".mdx"))
+    .map((f) => f.replace(/\.mdx$/, ""));
+}
+
+export function getPost(slug: string): Post | undefined {
+  try {
+    return read(slug);
+  } catch {
+    return undefined;
+  }
+}
+
+/** Pull ## / ### headings out of raw MDX for the table of contents. */
+export function getHeadings(content: string) {
+  const slugify = (s: string) =>
+    s
+      .toLowerCase()
+      .replace(/[^\w\s-]/g, "")
+      .trim()
+      .replace(/\s+/g, "-");
+  return content
+    .split("\n")
+    .filter((l) => /^#{2,3}\s/.test(l))
+    .map((l) => {
+      const label = l.replace(/^#{2,3}\s/, "").trim();
+      return { id: slugify(label), label };
+    });
+}
