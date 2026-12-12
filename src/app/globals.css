@@ -11,7 +11,8 @@
   --color-lilac: #D9CCFF;
   --color-lilac-pale: #EEE6FF;
   --color-blush: #FFD3E2;
-  --color-butter: #FFEFB8;  /* glows only */
+  --color-butter: #FFE9A8;  /* glows only */
+  --color-lilac-num: #B9A8E8; /* small italic section numbers */
   --color-pink: #E0708F;    /* main button only */
 }
 
@@ -19,8 +20,28 @@ html { background: var(--color-paper); }
 body {
   font-family: var(--font-sans);
   color: var(--color-ink);
-  background: var(--color-paper);
   -webkit-font-smoothing: antialiased;
+  /* Default page glows (home values). Anchored to page corners, not the
+     viewport, so they sit over the full scroll height — a few, never flooding.
+     Pages with a different glow set override via a data-glows wrapper later. */
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(circle at 94% 3%, rgba(217,204,255,.55), transparent 14%),  /* lilac, top right */
+    radial-gradient(circle at 99% 9%, rgba(255,182,208,.45), transparent 12%),  /* pink, top right */
+    radial-gradient(circle at 3% 50%, rgba(255,233,168,.45), transparent 12%),  /* butter, mid left */
+    radial-gradient(circle at 8% 55%, rgba(255,182,208,.4), transparent 11%),   /* pink, mid left */
+    radial-gradient(circle at 95% 95%, rgba(217,204,255,.5), transparent 12%);  /* lilac, bottom right */
+  background-repeat: no-repeat;
 }
 h1, h2, h3 { font-family: var(--font-serif); font-weight: 700; line-height: .95; }
 ::selection { background: var(--color-lilac); }
+
+/* Custom cursor replaces the native one on fine-pointer, motion-ok devices */
+.has-cursor, .has-cursor * { cursor: none; }
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
