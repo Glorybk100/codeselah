@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+
+  --color-paper: #FBF9F6;   /* soft white, whole site */
+  --color-ink: #2E1F47;     /* text + headings */
+  --color-muted: #6E6380;   /* body copy */
+  --color-plum: #6B4FA8;    /* labels, accents */
+  --color-lilac: #D9CCFF;
+  --color-lilac-pale: #EEE6FF;
+  --color-blush: #FFD3E2;
+  --color-butter: #FFEFB8;  /* glows only */
+  --color-pink: #E0708F;    /* main button only */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { background: var(--color-paper); }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
 }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 700; line-height: .95; }
+::selection { background: var(--color-lilac); }
