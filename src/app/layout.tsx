@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Jost } from "next/font/google";
 import "./globals.css";
+import { Suspense } from "react";
 import Nav from "@/components/Nav";
+import NavActive from "@/components/NavActive";
 import Footer from "@/components/Footer";
 import Cursor from "@/components/Cursor";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -25,7 +27,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <SmoothScroll>
           <Cursor />
-          <Nav />
+          <Suspense fallback={<Nav />}>
+            <NavActive />
+          </Suspense>
           {children}
           <Footer />
         </SmoothScroll>

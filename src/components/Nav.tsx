@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const LINKS = [
@@ -11,12 +10,13 @@ const LINKS = [
   { href: "/blog", label: "Blog" },
 ];
 
-export default function Nav() {
-  const pathname = usePathname();
+// `pathname` is passed in (from NavActive) so this component never reads URL
+// data itself — that lets it render during prerender / as a Suspense fallback.
+export default function Nav({ pathname = null }: { pathname?: string | null }) {
   const [open, setOpen] = useState(false);
 
   const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(href + "/");
+    pathname === href || !!pathname?.startsWith(href + "/");
 
   return (
     <header className="relative z-20 px-5 pt-6 md:px-10">

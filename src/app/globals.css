@@ -39,6 +39,26 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 700; line-height: .95;
 /* Custom cursor replaces the native one on fine-pointer, motion-ok devices */
 .has-cursor, .has-cursor * { cursor: none; }
 
+/* Small ambient animations (disabled under reduced motion below) */
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(127,203,158,.35); }
+  50% { box-shadow: 0 0 0 7px rgba(127,203,158,0); }
+}
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.anim-pulse { animation: pulse-dot 2.4s ease-in-out infinite; }
+.anim-float { animation: float-soft 5s ease-in-out infinite; }
+.marquee-l { animation: marquee-left 32s linear infinite; }
+.marquee-r { animation: marquee-right 32s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-pulse, .anim-float, .marquee-l, .marquee-r { animation: none; }
+}
+
 /* Lenis smooth scroll */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
