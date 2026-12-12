@@ -1,0 +1,79 @@
+import Reveal from "@/components/motion/Reveal";
+
+const STATS = [
+  { n: "70+", label: "PROGRAMS IMPORTED BY AI" },
+  { n: "[X]+", label: "YEARS FREELANCING" },
+  { n: "[X]", label: "HAPPY CLIENTS" },
+];
+
+export default function GloryBand() {
+  return (
+    <section className="px-5 pb-16 pt-[72px] text-ink md:px-10 md:pb-[110px] md:pt-[120px]">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-14">
+        {/* Text */}
+        <Reveal
+          stagger={0.12}
+          className="flex min-w-0 flex-[1_1_480px] flex-col gap-5 md:gap-6"
+        >
+          <h2 className="m-0 font-serif text-[36px] font-bold leading-none text-ink md:text-[88px]">
+            Hi, I&apos;m Glory
+          </h2>
+          <p className="m-0 text-[19px] leading-[1.65]">
+            I build web apps for founders and teams: AI tools, calculators,
+            dashboards and everything in between. Off the keyboard I dance, read
+            sci-fi and learn new languages.
+          </p>
+          <p className="m-0 font-serif text-[30px] italic text-plum">
+            The best software feels effortless. That takes effort.
+          </p>
+          <div className="flex flex-wrap gap-6 pt-2 md:gap-10">
+            {STATS.map((s) => (
+              <div key={s.label} className="flex flex-col">
+                <strong className="font-serif text-[44px] font-bold text-plum">
+                  {s.n}
+                </strong>
+                <span className="text-[13px] font-bold uppercase tracking-[.06em]">
+                  {s.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        {/* Photo card */}
+        <Reveal
+          from="up"
+          className="relative mx-auto flex-[0_1_300px] md:flex-[0_1_360px]"
+        >
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[20px] bg-lilac-pale">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/photos/about-card.webp"
+              alt="Glory sitting, resting her chin on her hand and smiling"
+              className="absolute left-[3%] top-[7%] block w-[115%]"
+              style={{
+                WebkitMaskImage:
+                  "linear-gradient(to bottom, #000 62%, transparent 88%)",
+                maskImage: "linear-gradient(to bottom, #000 62%, transparent 88%)",
+              }}
+            />
+          </div>
+          <a
+            href="/about"
+            className="absolute bottom-6 right-1.5 inline-flex rotate-[-4deg] items-center gap-2.5 rounded-full border border-ink/[.08] bg-white py-2 pl-2 pr-[18px] text-ink shadow-[0_10px_28px_rgba(46,31,71,.14)] md:bottom-9 md:right-[-22px]"
+          >
+            <span
+              aria-hidden="true"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-lilac text-sm font-medium text-ink md:h-[34px] md:w-[34px] md:text-[17px]"
+            >
+              ↗
+            </span>
+            <span className="font-serif text-[20px] font-semibold italic leading-none md:text-[24px]">
+              get to know me
+            </span>
+          </a>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

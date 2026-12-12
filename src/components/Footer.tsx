@@ -1,6 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
+import { gsap, useGSAP } from "@/lib/gsap";
 
 const COLS = [
   {
@@ -30,8 +32,25 @@ const COLS = [
 ];
 
 export default function Footer() {
+  const root = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      // the big GLORY word rises up from the bottom edge as you arrive
+      gsap.from(".footer-giant", {
+        yPercent: 55,
+        autoAlpha: 0,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: { trigger: root.current, start: "top 95%" },
+      });
+    },
+    { scope: root }
+  );
+
   return (
-    <footer className="relative px-5 pt-16 md:px-10">
+    <footer ref={root} className="relative px-5 pt-16 md:px-10">
       <div className="mx-auto max-w-[1200px]">
         <div className="grid grid-cols-2 gap-7 pb-10 md:grid-cols-[1.6fr_1fr_1fr_1fr] md:gap-8">
           <div className="col-span-2 flex flex-col gap-3.5 md:col-span-1">
@@ -71,7 +90,7 @@ export default function Footer() {
         </div>
 
         <div
-          className="overflow-hidden text-center font-serif font-bold leading-[.72] tracking-[-.02em] text-transparent"
+          className="footer-giant overflow-hidden text-center font-serif font-bold leading-[.72] tracking-[-.02em] text-transparent"
           style={{
             fontSize: "clamp(120px, 29vw, 380px)",
             height: "clamp(84px, 20vw, 250px)",
