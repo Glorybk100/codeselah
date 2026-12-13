@@ -151,7 +151,7 @@ export default function AboutContent() {
                 <span className="mb-1.5 block text-left font-serif text-[26px] font-bold leading-none text-plum md:absolute md:left-[-180px] md:mb-0 md:w-[120px] md:text-right md:text-[34px]">
                   {t.yr}
                 </span>
-                <h4 className="mb-1.5 mt-0 text-[19px]">{t.h}</h4>
+                <h4 className="mb-1.5 mt-0 text-[19px] font-bold">{t.h}</h4>
                 <p className="m-0 max-w-[640px] text-[15px] leading-[1.6]">{t.p}</p>
               </div>
             ))}
@@ -184,7 +184,7 @@ export default function AboutContent() {
                   <span className="font-serif text-[46px] italic leading-none text-lilac-num">
                     {s.n}
                   </span>
-                  <h4 className="my-1.5 text-xl">{s.h}</h4>
+                  <h4 className="my-1.5 text-xl font-bold">{s.h}</h4>
                   <p className="m-0 text-[15px] leading-[1.6]">{s.p}</p>
                 </div>
               );

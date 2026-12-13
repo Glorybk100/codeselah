@@ -22,15 +22,17 @@ body {
   font-family: var(--font-sans);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
-  background-color: var(--color-paper);
+  /* No background-color here: the paper fill lives on html, so the glow
+     layer below (z-index -1) isn't painted over by it. */
 }
-/* Default page glows (home values). Anchored to page corners, not the
-   viewport, so they sit over the full scroll height — a few, never flooding.
-   They live on their own layer so the slow drift below is a cheap composited
-   transform instead of repainting the whole page. */
+/* Default page glows (home values). Pinned to the viewport, so they stay a
+   few soft corner glows at one screen height instead of stretching into
+   washes over the full scroll height, and they hold still as you scroll.
+   Their own layer, so the slow drift below is a cheap composited transform
+   instead of repainting the whole page. */
 body::before {
   content: "";
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;

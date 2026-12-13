@@ -21,7 +21,7 @@ export type PostMeta = {
 export type Post = PostMeta & { content: string };
 
 const label = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+  new Date(iso).toLocaleDateString("en-US", { month: "short", year: "numeric" });
 
 function read(slug: string): Post {
   const raw = fs.readFileSync(path.join(BLOG_DIR, `${slug}.mdx`), "utf8");

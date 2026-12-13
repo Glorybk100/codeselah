@@ -202,7 +202,7 @@ export default function CaseStudy() {
                 <span className="absolute left-0 top-0 inline-flex h-[46px] w-[46px] items-center justify-center rounded-full border border-lilac bg-white font-serif text-xl font-bold text-plum md:static">
                   {s.n}
                 </span>
-                <h4 className="m-0 text-lg">{s.h}</h4>
+                <h4 className="m-0 text-lg font-bold">{s.h}</h4>
                 <p className="m-0 text-[15px] leading-[1.55]">{s.p}</p>
               </div>
             ))}
@@ -268,7 +268,7 @@ export default function CaseStudy() {
                     Mobile
                   </div>
                 </div>
-                <h4 className="m-0 text-lg">{s.t}</h4>
+                <h4 className="m-0 text-lg font-bold">{s.t}</h4>
                 <p className="m-0 text-[15px] leading-[1.55] text-muted">{s.p}</p>
               </div>
             ))}

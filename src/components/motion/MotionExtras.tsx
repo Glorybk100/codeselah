@@ -38,8 +38,11 @@ export default function MotionExtras() {
           span.className = "mx-word";
           span.style.display = "inline-block";
           span.style.willChange = "transform, opacity";
-          span.textContent = i < words.length - 1 ? `${w} ` : w;
+          span.textContent = w;
           el.appendChild(span);
+          // The space goes between the spans, never inside one: a trailing
+          // space inside an inline-block collapses and the words run together.
+          if (i < words.length - 1) el.appendChild(document.createTextNode(" "));
         });
 
         gsap.from(el.querySelectorAll(".mx-word"), {
