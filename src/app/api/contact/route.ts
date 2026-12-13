@@ -22,7 +22,7 @@ export async function POST(req: Request) {
 
   const resend = new Resend(apiKey);
   const from = process.env.CONTACT_FROM ?? "codeselah <onboarding@resend.dev>";
-  const to = process.env.CONTACT_TO ?? "hello@codeselah.com";
+  const to = process.env.CONTACT_TO ?? "glory@codeselah.com";
 
   try {
     const { error } = await resend.emails.send({

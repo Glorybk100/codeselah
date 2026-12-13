@@ -75,15 +75,16 @@ export default function Hero() {
           </div>
 
           {/* tagline */}
-          <p className="hero-tag absolute left-0 top-[470px] m-0 max-w-[340px] text-[17px] font-medium leading-[1.5] md:bottom-10 md:top-auto md:max-w-[300px]">
-            Web apps that just work, built with care by someone who sweats the
-            details.
+          <p className="hero-tag absolute left-0 top-[470px] m-0 max-w-[340px] text-[17px] font-medium leading-[1.5] md:bottom-10 md:top-auto md:max-w-[380px]">
+            I build web apps and AI tools for startup founders and agencies.
+            Thoughtful design and UX, clean and scalable code, and someone who
+            cares about your product.
           </p>
 
           {/* stack chip + CTA */}
           <div className="hero-cta absolute left-0 top-[540px] flex flex-wrap items-center gap-2.5 md:left-auto md:right-0 md:top-auto md:bottom-10 md:flex-col md:items-end">
             <span className="rounded-full bg-ink px-[18px] py-2.5 text-sm font-bold text-[#FFEBB0]">
-              Next.js · React · TypeScript
+              Next.js · React · TypeScript · AI
             </span>
             <a
               href="/contact"

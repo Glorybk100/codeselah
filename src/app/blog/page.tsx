@@ -6,7 +6,7 @@ import Pill from "@/components/ui/Pill";
 
 export const metadata: Metadata = {
   title: "Notes · Glory",
-  description: "Notes on building, AI and freelancing.",
+  description: "On building, AI, startups and tech.",
 };
 
 export default function BlogPage() {
@@ -23,7 +23,7 @@ export default function BlogPage() {
               <span className="text-[13px] font-bold uppercase tracking-[.14em] text-plum">Blog</span>
               <h1 className="m-0 font-serif text-[52px] font-bold leading-[.95] text-ink md:text-[110px]">Notes</h1>
             </div>
-            <p className="m-0 max-w-[400px] text-[17px] leading-[1.6] text-muted">On building, AI and freelancing.</p>
+            <p className="m-0 max-w-[400px] text-[17px] leading-[1.6] text-muted">On building, AI, startups and tech.</p>
           </div>
 
           <Link

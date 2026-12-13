@@ -6,8 +6,8 @@ import { useState } from "react";
 const LINKS = [
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
-  { href: "/off-screen", label: "Off-screen" },
   { href: "/blog", label: "Blog" },
+  { href: "/off-screen", label: "Off-screen" },
 ];
 
 // `pathname` is passed in (from NavActive) so this component never reads URL

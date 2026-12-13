@@ -4,35 +4,41 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import SectionHeading from "./SectionHeading";
 import Shot from "@/components/ui/Shot";
+import Mockup from "@/components/ui/Mockup";
+import { cover, getProject } from "@/lib/projects";
 import Button from "@/components/ui/Button";
 import Pill from "@/components/ui/Pill";
 
+// The three Glory leads with on the home page, in the copy doc's order.
 const PROJECTS = [
   {
     num: "01",
+    slug: "ai-program-importer",
     eyebrow: "JustGains · AI tool",
     title: "AI Program Importer",
-    desc: "Turns uploaded training plans (PDFs, docs, spreadsheets) into ready-to-use programs inside the JustGains apps.",
+    desc: "Coaches and users upload a training plan in any format, a PDF, a spreadsheet or raw text, and AI turns it into a ready program in the app.",
     pills: ["AI vision", "C#", "React"],
-    stat: ["70+", "programs imported, no manual checks"],
+    stat: ["70+", "programs imported, each one hours or days of manual entry"],
     rev: false,
   },
   {
     num: "02",
-    eyebrow: "Philippe Tinawi · Web app",
-    title: "Real Estate Simulator",
-    desc: "An investment simulator that runs the numbers on a property as you type, from first idea to full build.",
-    pills: ["Next.js", "Supabase", "TypeScript"],
-    stat: ["Solo", "design, logic and build"],
+    slug: "workout-importer",
+    eyebrow: "JustGains · Data + AI",
+    title: "Workout Importer",
+    desc: "People bring their whole workout history over from other fitness apps. AI helps match every exercise to the JustGains library, so nothing gets lost in the move.",
+    pills: ["C#", "React", "Data"],
+    stat: ["Thousands", "of workout histories imported"],
     rev: true,
   },
   {
     num: "03",
-    eyebrow: "Oh Blimey · Calculator",
-    title: "SaaS Pricing Calculator",
-    desc: "An interactive pricing calculator that turns a few questions into a clear, accurate quote.",
-    pills: ["React", "Tailwind", "Pricing logic"],
-    stat: ["[X]+", "quotes generated"],
+    slug: "real-estate-simulator",
+    eyebrow: "Philippe Tinawi · Web app",
+    title: "Real Estate Simulator",
+    desc: "Property buyers and investors enter a property's numbers and see years of cash flow, returns and refinancing scenarios side by side.",
+    pills: ["Next.js", "Supabase", "TypeScript"],
+    stat: ["47", "financial formulas, 46 test files behind the maths"],
     rev: false,
   },
 ];
@@ -81,7 +87,7 @@ export default function SelectedWork() {
         <SectionHeading
           eyebrow="Selected work"
           title="Things I've built"
-          intro="A few projects I'm proud of, from AI tools to calculators clients use every day."
+          intro="A few projects I'm proud of, from AI tools to full web apps."
         />
         <div className="flex flex-col gap-[72px]">
           {PROJECTS.map((p) => (
@@ -92,13 +98,22 @@ export default function SelectedWork() {
                 p.rev ? "" : ""
               }`}
             >
-              <Shot
+              <div
                 data-cursor="view"
                 data-tilt
-                className={`fw-shot aspect-[16/10] ${
-                  p.rev ? "md:order-2" : ""
-                }`}
-              />
+                className={`fw-shot ${p.rev ? "md:order-2" : ""}`}
+              >
+                {cover(getProject(p.slug)!, "home") ? (
+                  <Mockup
+                    src={cover(getProject(p.slug)!, "home")!}
+                    alt={`${p.title} — screenshot`}
+                    ratio="16 / 10"
+                    sizes="(min-width: 768px) 640px, 100vw"
+                  />
+                ) : (
+                  <Shot className="aspect-[16/10]" />
+                )}
+              </div>
               <div className="fw-text flex flex-col gap-[18px]">
                 <span className="font-serif text-[40px] italic text-lilac-num">
                   {p.num}
@@ -121,7 +136,7 @@ export default function SelectedWork() {
                   </b>
                   <span className="text-sm font-medium">{p.stat[1]}</span>
                 </div>
-                <Button href="#" variant="link">
+                <Button href={`/work/${p.slug}`} variant="link">
                   Read the case study →
                 </Button>
               </div>

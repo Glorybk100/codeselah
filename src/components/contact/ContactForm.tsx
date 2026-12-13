@@ -2,8 +2,14 @@
 
 import { useState } from "react";
 
-const NEEDS = ["Web app", "AI tool", "Calculator", "Website"];
-const EMAIL = "hello@codeselah.com";
+const NEEDS = [
+  "Web app",
+  "AI & automation",
+  "Agency partner",
+  "Calculator or tool",
+  "Something else",
+];
+const EMAIL = "glory@codeselah.com";
 
 const field =
   "rounded-[14px] border border-ink/[.14] bg-white px-[18px] py-4 text-[15px] outline-none transition-shadow placeholder:text-[#9A90AA] focus:border-lilac-num focus:shadow-[0_0_0_3px_rgba(217,204,255,.6)]";
@@ -95,7 +101,7 @@ export default function ContactForm() {
               id="message"
               name="message"
               className={`${field} h-[110px] resize-none`}
-              placeholder="A few lines about your project…"
+              placeholder="A few lines about your project, your timeline, and anything I should know."
             />
           </div>
 
@@ -105,12 +111,13 @@ export default function ContactForm() {
               disabled={status === "sending"}
               className="inline-flex items-center gap-2 self-start rounded-full bg-pink px-6 py-3.5 text-[15px] font-bold text-ink disabled:opacity-60"
             >
-              {status === "sending"
-                ? "Sending…"
-                : status === "sent"
-                  ? "Sent — thank you!"
-                  : "Send message →"}
+              {status === "sending" ? "Sending…" : "Send message →"}
             </button>
+            {status === "sent" && (
+              <span className="text-[15px] font-medium" role="status">
+                Thank you! Your message is in. I&apos;ll reply within a day.
+              </span>
+            )}
             {status === "error" && (
               <span className="text-[13px] text-pink" role="alert">
                 {errorMsg}
@@ -130,7 +137,7 @@ export default function ContactForm() {
             onClick={copy}
             className="rounded-full border border-ink/[.14] bg-white px-3 py-1 text-[13px] font-medium"
           >
-            {copied ? "Copied" : "Copy"}
+            {copied ? "Copied!" : "Copy"}
           </button>
         </div>
         <span className="text-[13px] text-muted">

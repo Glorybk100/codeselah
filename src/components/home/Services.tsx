@@ -1,39 +1,38 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { gsap, useGSAP } from "@/lib/gsap";
 import SectionHeading from "./SectionHeading";
 import Shot from "@/components/ui/Shot";
 import Pill from "@/components/ui/Pill";
+import Mockup from "@/components/ui/Mockup";
+import { cover, getProject, metaLine } from "@/lib/projects";
 
 const SERVICES = [
   {
-    title: "Web apps",
-    count: "For founders & teams",
-    body: "Dashboards, portals and SaaS products, built properly from login to launch. I handle the whole thing: database, logins, payments, admin screens, and the parts users actually touch.",
-    pills: ["Next.js", "React", "Supabase"],
-    example: { name: "Real Estate Simulator", meta: "Next.js + Supabase · full build" },
+    title: "Web apps & MVPs",
+    body: "From an idea or a half-built app to something real people can use. Accounts, dashboards, payments and the logic in between.",
+    pills: ["Next.js", "Supabase", "TypeScript"],
+    example: "real-estate-simulator",
   },
   {
-    title: "AI tools & agents",
-    count: "LLMs · RAG · Python",
-    body: "[Short description of the AI tools and agents I build — vision, RAG pipelines and automations that do real work.]",
-    pills: ["LLMs", "RAG", "Python"],
-    example: { name: "[Project]", meta: "[Stack · scope]" },
+    title: "AI & automation",
+    body: "AI that does real work inside your product: reading documents, matching messy data, answering from your own content (RAG), agents and automations that save hours.",
+    pills: ["LLMs", "Agents", "RAG"],
+    example: "ai-program-importer",
   },
   {
-    title: "Calculators & tools",
-    count: "TypeScript · Logic · UX",
-    body: "[Short description of the interactive calculators and tools I build, with careful logic and clear UX.]",
-    pills: ["TypeScript", "Logic", "UX"],
-    example: { name: "[Project]", meta: "[Stack · scope]" },
+    title: "Dev partner for agencies",
+    body: "Your designs, built carefully and on time, under your name. Figma to Next.js or WordPress, with clear updates the whole way.",
+    pills: ["Figma", "Next.js", "WordPress"],
+    example: "talenttent",
   },
   {
-    title: "Websites",
-    count: "Design · WordPress · Tailwind",
-    body: "[Short description of the marketing sites and WordPress builds I design and ship.]",
-    pills: ["Design", "WordPress", "Tailwind"],
-    example: { name: "[Project]", meta: "[Stack · scope]" },
+    title: "Calculators & interactive tools",
+    body: "Pricing calculators, quizzes and simulators that turn complex rules into something simple to use.",
+    pills: ["Logic", "Charts", "UX"],
+    example: "saas-pricing-calculator",
   },
 ];
 
@@ -63,7 +62,7 @@ export default function Services() {
         <SectionHeading
           eyebrow="Services"
           title="How I can help"
-          intro="From first sketch to launch, I design and build the whole thing."
+          intro="Whether you're a founder with an idea or an agency with a full plate."
         />
         <div className="acc">
           {SERVICES.map((s, i) => {
@@ -84,7 +83,7 @@ export default function Services() {
                     {s.title}
                   </h3>
                   <span className="ml-auto mr-5 hidden text-sm font-medium text-muted md:block">
-                    {s.count}
+                    {s.pills.join(" · ")}
                   </span>
                   <span
                     className={`inline-flex h-9 w-9 flex-none items-center justify-center rounded-full border text-lg md:h-12 md:w-12 md:text-[22px] ${
@@ -115,15 +114,30 @@ export default function Services() {
                         <span className="text-[13px] font-bold uppercase tracking-[.14em] text-plum">
                           Recent example
                         </span>
-                        <a href="#" className="flex items-center gap-3.5">
-                          <Shot label="" className="h-20 w-[120px] rounded-xl" />
+                        <Link
+                          href={`/work/${s.example}`}
+                          className="flex items-center gap-3.5"
+                        >
+                          {cover(getProject(s.example)!, "work") ? (
+                            <Mockup
+                              src={cover(getProject(s.example)!, "work")!}
+                              alt={`${getProject(s.example)!.title} — screenshot`}
+                              ratio="3 / 2"
+                              sizes="120px"
+                              className="h-20 w-[120px] flex-none !rounded-xl"
+                            />
+                          ) : (
+                            <Shot label="" className="h-20 w-[120px] flex-none rounded-xl" />
+                          )}
                           <div>
-                            <b className="text-base">{s.example.name}</b>
+                            <b className="text-base">
+                              {getProject(s.example)?.title}
+                            </b>
                             <div className="text-[13px] text-muted">
-                              {s.example.meta}
+                              {metaLine(getProject(s.example)!)}
                             </div>
                           </div>
-                        </a>
+                        </Link>
                       </div>
                     </div>
                   </div>

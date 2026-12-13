@@ -50,15 +50,16 @@ export default function FinalCTA() {
             </em>
           </h2>
           <p className="m-0 max-w-[520px] text-[18px] leading-[1.65] text-paper/80">
-            Tell me about your idea, your deadline and your budget. I&apos;ll take
-            it from there.
+            Tell me about your idea, your app or your client&apos;s project.
+            I&apos;ll reply within a day with honest thoughts and a clear next
+            step.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button href="/contact" variant="primary">
               Start a project →
             </Button>
-            <Button href="mailto:hello@codeselah.com" variant="onDark">
-              hello@codeselah.com
+            <Button href="mailto:glory@codeselah.com" variant="onDark">
+              glory@codeselah.com
             </Button>
           </div>
         </div>

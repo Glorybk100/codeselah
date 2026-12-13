@@ -4,30 +4,31 @@ import { useRef } from "react";
 import Link from "next/link";
 import { gsap, useGSAP } from "@/lib/gsap";
 
-const COLS = [
+const COLS: {
+  heading: string;
+  links: { label: string; href?: string }[];
+}[] = [
   {
     heading: "Pages",
     links: [
       { label: "Work", href: "/work" },
       { label: "About", href: "/about" },
-      { label: "Off-screen", href: "/off-screen" },
       { label: "Blog", href: "/blog" },
+      { label: "Off-screen", href: "/off-screen" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
     heading: "Elsewhere",
     links: [
-      { label: "Upwork", href: "#" },
-      { label: "GitHub", href: "#" },
-      { label: "LinkedIn", href: "#" },
+      { label: "GitHub", href: "https://github.com/Glorybk100" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/glorysinkhonde/" },
     ],
   },
   {
+    // The Now column is a status, not navigation — no links.
     heading: "Now",
-    links: [
-      { label: "Reading: Project Hail Mary", href: "#" },
-      { label: "Learning: [language]", href: "#" },
-    ],
+    links: [{ label: "Reading Project Hail Mary" }, { label: "Learning Tagalog" }],
   },
 ];
 
@@ -58,10 +59,10 @@ export default function Footer() {
               Thanks for stopping by.
             </span>
             <a
-              href="mailto:hello@codeselah.com"
+              href="mailto:glory@codeselah.com"
               className="w-fit border-b-[1.5px] border-lilac pb-0.5 text-[17px] font-bold"
             >
-              hello@codeselah.com
+              glory@codeselah.com
             </a>
           </div>
           {COLS.map((col) => (
@@ -69,11 +70,29 @@ export default function Footer() {
               <h4 className="mb-3.5 text-xs font-bold uppercase tracking-[.14em] text-plum">
                 {col.heading}
               </h4>
-              {col.links.map((l) => (
-                <Link key={l.label} href={l.href} className="mb-2.5 block text-[15px]">
-                  {l.label}
-                </Link>
-              ))}
+              {col.links.map((l) =>
+                l.href ? (
+                  l.href.startsWith("http") ? (
+                    <a
+                      key={l.label}
+                      href={l.href}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="mb-2.5 block text-[15px]"
+                    >
+                      {l.label}
+                    </a>
+                  ) : (
+                    <Link key={l.label} href={l.href} className="mb-2.5 block text-[15px]">
+                      {l.label}
+                    </Link>
+                  )
+                ) : (
+                  <span key={l.label} className="mb-2.5 block text-[15px]">
+                    {l.label}
+                  </span>
+                )
+              )}
             </div>
           ))}
         </div>

@@ -2,34 +2,80 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import Image from "next/image";
 import Button from "@/components/ui/Button";
 
 const STICKERS = [
   { label: "✦ Full-stack dev", pos: "left-[-28px] top-[20%]", rot: "-6deg" },
   { label: "♪ Dancer", pos: "right-[-24px] top-[38%]", rot: "5deg" },
-  { label: "❦ Sci-fi reader", pos: "left-[-18px] bottom-[24%]", rot: "4deg" },
+  { label: "❦ Reader", pos: "left-[-18px] bottom-[24%]", rot: "4deg" },
   { label: "¡ Language learner", pos: "right-[-30px] bottom-[9%]", rot: "-4deg" },
 ];
 
+// Glory's copy gives a year and a paragraph per entry, no separate title.
 const TIMELINE = [
-  { yr: "2019", h: "Started freelancing", p: "First WordPress sites for companies like TalentTent and Syncurio." },
-  { yr: "2023", h: "Into web apps", p: "Moved into full-stack builds with React, Next.js and Node." },
-  { yr: "2024", h: "AI work", p: "Added auth and Reddit data to OrygoAI with its lead developer." },
-  { yr: "2025", h: "JustGains + big builds", p: "Built the AI Program Importer, the Real Estate Simulator and the Oh Blimey calculator." },
+  {
+    yr: "At 16",
+    p: "I started dabbling with code, but quietly. My brother was the coder in the family, and I thought he was amazing. As a girl, I didn't think there was room for me.",
+  },
+  {
+    yr: "2020",
+    p: "I watched a Tiff in Tech video about becoming a developer without a degree. Seeing a woman doing it so well made me think: I'm going to try this too.",
+  },
+  {
+    yr: "2022",
+    p: "My first freelance clients. Websites, design and copy for small businesses, plus WordPress sites.",
+  },
+  { yr: "2023", p: "Interactive tools, like a lead-gen quiz for Backlight." },
+  {
+    yr: "2025",
+    p: "Full web apps and AI work: a real estate simulator, a SaaS pricing calculator, and auth for an AI platform.",
+  },
+  {
+    yr: "Now",
+    p: "Building at JustGains, including the AI Program Importer I'm proudest of.",
+  },
 ];
 
 const STEPS = [
-  { n: "01", h: "Chat", p: "A quick chat (or message) to understand what you need and why." },
-  { n: "02", h: "Plan", p: "A short plan: scope, timeline, price. No surprises." },
+  {
+    n: "01",
+    h: "Chat",
+    p: "A few messages back and forth to understand what you need, and why.",
+  },
+  { n: "02", h: "Plan", p: "A short plan with scope, timeline and price. No surprises." },
   { n: "03", h: "Build", p: "Regular updates you can click and try as I go." },
-  { n: "04", h: "Launch", p: "Tested, launched, and supported after." },
+  {
+    n: "04",
+    h: "Launch",
+    p: "Tested, launched, and supported after, not handed over and forgotten.",
+  },
 ];
 
 const KIT = [
-  { h: "Frontend", items: ["Next.js", "React", "TypeScript", "Tailwind", "shadcn"] },
-  { h: "Backend", items: ["Node.js", "Python", "C#", "Supabase"] },
-  { h: "AI", items: ["OpenAI", "Claude", "RAG", "AI vision"] },
-  { h: "Tools", items: ["Git", "Vercel", "Figma", "WordPress"] },
+  {
+    h: "Frontend",
+    items: ["Next.js", "React", "TypeScript", "Tailwind", "shadcn/ui"],
+  },
+  {
+    h: "Backend",
+    items: ["Node.js", "Python", "C# / .NET", "PostgreSQL", "Supabase", "MongoDB"],
+  },
+  {
+    h: "AI",
+    items: ["LLM APIs", "Claude", "OpenAI", "AI vision", "Agents", "RAG", "MCP"],
+  },
+  { h: "Tools", items: ["Git", "Vercel", "Figma", "WordPress", "Shopify"] },
+];
+
+// The white ring and thin lilac ring are already baked into each photo
+// (transparent corners), so no CSS ring or background here — just the shadow.
+const WOMEN = [
+  { file: "tiffany-janzen", name: "Tiff in Tech", sub: "Tiffany Janzen", alt: "Tiffany Janzen" },
+  { file: "rachel-how", name: "Rachel How", alt: "Rachel How" },
+  { file: "mili-pernia-gonzalez", name: "Mili Pernia Gonzalez", alt: "Mili Pernia Gonzalez" },
+  { file: "ania-kubow", name: "Ania Kub\u00f3w", alt: "Ania Kub\u00f3w" },
+  { file: "lindie-botes", name: "Lindie Botes", alt: "Lindie Botes" },
 ];
 
 const num = "font-serif text-[30px] italic text-lilac-num leading-none";
@@ -53,6 +99,23 @@ export default function AboutContent() {
           scrollTrigger: { trigger: ".ab-hero", start: "top top", end: "bottom top", scrub: true },
         });
       });
+
+      // Women row: the circles rise in one by one. fromTo + once + clearProps,
+      // so a later ScrollTrigger.refresh() can't leave them stuck mid-rise, and
+      // no inline transform is left to block the CSS hover lift.
+      gsap.fromTo(
+        ".wface",
+        { y: 24, autoAlpha: 0 },
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.5,
+          ease: "power3.out",
+          stagger: 0.09,
+          clearProps: "transform,opacity,visibility",
+          scrollTrigger: { trigger: ".wrow", start: "top 88%", once: true },
+        }
+      );
 
       // Story: line draws down, years light up
       gsap.from(".tl-line", { scaleY: 0, transformOrigin: "top center", ease: "none", scrollTrigger: { trigger: ".tl", start: "top 75%", end: "bottom 70%", scrub: true } });
@@ -110,16 +173,23 @@ export default function AboutContent() {
             <span className="text-[13px] font-bold uppercase tracking-[.14em] text-plum">
               About me
             </span>
-            <h1 className="m-0 font-serif text-[37px] font-bold leading-[.95] md:text-[80px]">
-              {"I'm Glory, a developer who cares how things".split(" ").map((w, i) => (
-                <span key={i} className="ab-word inline-block">{w}&nbsp;</span>
-              ))}
-              <span className="ab-word inline-block font-serif italic text-plum">feel.</span>
+            <h1 className="m-0 font-serif text-[32px] font-bold leading-[1.05] md:text-[58px]">
+              {"I'm Glory. I've loved code since I was 16, and I love turning clients' ideas into"
+                .split(" ")
+                .map((w, i) => (
+                  <span key={i} className="ab-word inline-block">
+                    {w}&nbsp;
+                  </span>
+                ))}
+              <span className="ab-word inline-block font-serif italic text-plum">
+                real products.
+              </span>
             </h1>
             <p className="m-0 text-[18px] leading-[1.65]">
-              I&apos;ve been freelancing for [X] years, building web apps, AI tools
-              and calculators for founders around the world. Off the keyboard I
-              dance, read sci-fi, learn languages and watch K-dramas.
+              I&apos;ve been freelancing since 2022, building web apps, AI tools
+              and calculators for founders and agencies around the world. Off
+              the keyboard I dance, read sci-fi, learn languages and watch far
+              too many K-dramas.
             </p>
             <Button href="/contact" variant="primary" className="self-start">
               Start a project →
@@ -139,7 +209,8 @@ export default function AboutContent() {
               </h2>
             </div>
             <p className="m-0 max-w-[400px] text-[17px] leading-[1.6] text-muted">
-              Years are placeholders for now.
+              I always thought developers were the coolest people. I just
+              didn&apos;t think I could be one.
             </p>
           </div>
 
@@ -151,8 +222,32 @@ export default function AboutContent() {
                 <span className="mb-1.5 block text-left font-serif text-[26px] font-bold leading-none text-plum md:absolute md:left-[-180px] md:mb-0 md:w-[120px] md:text-right md:text-[34px]">
                   {t.yr}
                 </span>
-                <h4 className="mb-1.5 mt-0 text-[19px] font-bold">{t.h}</h4>
-                <p className="m-0 max-w-[640px] text-[15px] leading-[1.6]">{t.p}</p>
+                <p className="m-0 max-w-[640px] text-[16px] leading-[1.6]">{t.p}</p>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-10 max-w-[760px] text-[18px] leading-[1.65] md:ml-[180px]">
+            I&apos;m still so thankful I watched that video. Other women who
+            inspire me: Tiff in Tech, Rachel How, Mili Pernia Gonzalez, Ania
+            Kub&oacute;w and Lindie Botes.
+          </p>
+
+          <div className="wrow mt-10 flex flex-wrap justify-center gap-x-[34px] gap-y-6 md:mt-12">
+            {WOMEN.map((w) => (
+              <div key={w.file} className="flex w-[110px] flex-col items-center gap-2.5 text-center">
+                <Image
+                  src={`/photos/women/${w.file}.webp`}
+                  alt={w.alt}
+                  width={168}
+                  height={168}
+                  sizes="84px"
+                  quality={90}
+                  className="wface h-[72px] w-[72px] transition-transform duration-[350ms] ease-out hover:-translate-y-1 hover:scale-[1.06] md:h-[84px] md:w-[84px]"
+                  style={{ filter: "drop-shadow(0 12px 24px rgba(46,31,71,.1))" }}
+                />
+                <b className="text-sm leading-[1.25]">{w.name}</b>
+                {w.sub && <small className="text-xs text-muted">{w.sub}</small>}
               </div>
             ))}
           </div>
@@ -162,11 +257,16 @@ export default function AboutContent() {
       {/* How I work / zigzag */}
       <section className="px-5 py-[60px] md:px-10 md:py-[88px]">
         <div className="mx-auto max-w-[1200px]">
-          <div className="mb-7 flex flex-col gap-3 md:mb-11">
-            <span className={num}>02</span>
-            <h2 className="m-0 font-serif text-[44px] font-bold leading-[1.02] md:text-[72px]">
-              From hello to launch
-            </h2>
+          <div className="mb-7 flex flex-col items-start gap-3.5 md:mb-11 md:flex-row md:items-end md:justify-between md:gap-6">
+            <div className="flex flex-col gap-3">
+              <span className={num}>02</span>
+              <h2 className="m-0 font-serif text-[44px] font-bold leading-[1.02] md:text-[72px]">
+                How I work
+              </h2>
+            </div>
+            <p className="m-0 max-w-[400px] text-[17px] leading-[1.6] text-muted">
+              From hello to launch.
+            </p>
           </div>
 
           <div className="zig relative mx-auto flex max-w-[900px] flex-col">
@@ -199,7 +299,7 @@ export default function AboutContent() {
           <div className="mb-7 flex flex-col gap-3 md:mb-11">
             <span className={num}>03</span>
             <h2 className="m-0 font-serif text-[44px] font-bold leading-[1.02] md:text-[72px]">
-              What I work with
+              What I work with most
             </h2>
           </div>
           <div className="kit grid grid-cols-2 gap-5 md:grid-cols-4">

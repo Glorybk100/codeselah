@@ -4,29 +4,71 @@ import { useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import SectionHeading from "./SectionHeading";
 
+// Real client quotes. Word for word — never reword these.
 const QUOTES = [
   {
     quote:
-      "Glory is a great developer and an amazing professional. I 100% recommend her",
+      "Out of 10+ devs I've had work on this project, she was the only one who got up and running without help.",
+    name: "James Greene",
+    org: "JustGains",
+  },
+  {
+    quote: "The quality of the web app delivered exceeded expectations.",
+    name: "Philippe Tinawi",
+    org: "Real Estate Simulator",
+  },
+  {
+    quote:
+      "Glory is very responsive, quick to resolve feedback, and ready to answer all the little unexpected questions that pop up along the way.",
+    name: "Steve Ferris",
+    org: "Backlight",
+  },
+  {
+    quote: "Glory delivered on time and developed with skill and precision.",
+    name: "Rob Ernest",
+    org: "",
+  },
+  {
+    quote:
+      "Glory is a great developer and an amazing professional. I 100% recommend her.",
     name: "Davide Petruzzi",
     org: "OrygoAI",
   },
   {
     quote:
-      "Glory communicated well, completed this project quickly while paying close attention to so many details! Thank you so much for your work, Glory!",
+      "She took initiative, she was hugely communicative, and a pleasure to work with.",
+    name: "Lucy Heskins",
+    org: "Oh Blimey",
+  },
+  {
+    quote:
+      "Glory communicated well, completed this project quickly while paying close attention to so many details!",
     name: "Arthur Dick",
     org: "Ad Studio One",
   },
   {
-    quote: "Only one of 10+ developers to get the project running.",
-    name: "James Greene",
-    org: "JustGains",
+    quote:
+      "Glory is a skilled and friendly developer with outstanding communication skills and has delivered some amazing results.",
+    name: "Arthur Dick",
+    org: "Ad Studio One",
+  },
+  {
+    quote:
+      "Glory is a skilled developer and contributed to the success of various projects.",
+    name: "Arthur Dick",
+    org: "Ad Studio One",
+  },
+  {
+    quote:
+      "She has a gift for writing strong copy that empathically understands the needs of users.",
+    name: "David Isaacson",
+    org: "Sane Finance",
   },
 ];
 
 export default function Testimonials() {
   const root = useRef<HTMLElement>(null);
-  const [active, setActive] = useState(1);
+  const [active, setActive] = useState(0);
   const t = QUOTES[active];
 
   useGSAP(

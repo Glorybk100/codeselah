@@ -17,8 +17,9 @@ const serif = Cormorant_Garamond({
 const sans = Jost({ subsets: ["latin"], variable: "--font-jost" });
 
 export const metadata: Metadata = {
-  title: "Glory · Full-stack developer",
-  description: "Web apps that just work, built with care by someone who cares how things feel.",
+  title: "Glory · Full-stack developer for founders and agencies",
+  description:
+    "I build web apps, AI tools and interactive products for startup founders and agencies. Careful design, clean, scalable code, and a developer who actually cares.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

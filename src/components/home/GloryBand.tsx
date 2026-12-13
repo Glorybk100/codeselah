@@ -1,9 +1,10 @@
 import Reveal from "@/components/motion/Reveal";
 
 const STATS = [
-  { n: "70+", label: "PROGRAMS IMPORTED BY AI" },
-  { n: "[X]+", label: "YEARS FREELANCING" },
-  { n: "[X]", label: "HAPPY CLIENTS" },
+  { n: "Since 2022", label: "FREELANCING" },
+  { n: "Top Rated", label: "ON UPWORK" },
+  { n: "5.0", label: "RATING, EVERY REVIEW FIVE STARS" },
+  { n: "15+", label: "PROJECTS SHIPPED" },
 ];
 
 export default function GloryBand() {
@@ -19,20 +20,21 @@ export default function GloryBand() {
             Hi, I&apos;m Glory
           </h2>
           <p className="m-0 text-[19px] leading-[1.65]">
-            I build web apps for founders and teams: AI tools, calculators,
-            dashboards and everything in between. Off the keyboard I dance, read
-            sci-fi and learn new languages.
+            I&apos;ve been freelancing since 2022, building web apps, AI
+            features, calculators and websites for founders and agencies around
+            the world. I&apos;m the developer who asks the extra question,
+            sweats the small details, and keeps you in the loop.
           </p>
           <p className="m-0 font-serif text-[30px] italic text-plum">
-            The best software feels effortless. That takes effort.
+            The best software feels effortless, but it takes effort.
           </p>
-          <div className="flex flex-wrap gap-6 pt-2 md:gap-10">
+          <div className="flex flex-wrap gap-6 pt-2 md:gap-8">
             {STATS.map((s) => (
               <div key={s.label} className="flex flex-col">
-                <strong className="font-serif text-[44px] font-bold text-plum">
+                <strong className="font-serif text-[40px] font-bold leading-[1.1] text-plum md:text-[44px]">
                   {s.n}
                 </strong>
-                <span className="text-[13px] font-bold uppercase tracking-[.06em]">
+                <span className="max-w-[150px] text-[13px] font-bold uppercase leading-[1.35] tracking-[.06em]">
                   {s.label}
                 </span>
               </div>

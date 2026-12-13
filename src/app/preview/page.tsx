@@ -30,7 +30,7 @@ export default function Preview() {
           </div>
           <div className="mt-2 flex w-fit flex-wrap items-center gap-4 rounded-[36px] bg-ink p-8">
             <Button href="#" variant="onDark">
-              hello@codeselah.com
+              glory@codeselah.com
             </Button>
           </div>
         </div>

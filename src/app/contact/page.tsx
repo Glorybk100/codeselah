@@ -6,12 +6,14 @@ export const metadata: Metadata = {
   description: "Tell me about your project, I reply within a day.",
 };
 
+// Short lines from the home page testimonials (real client quotes).
 const CHIPS = [
-  { i: "A", q: "Paid close attention to so many details", who: "Arthur Dick · Ad Studio One" },
+  { i: "J", q: "The only one who got up and running without help", who: "James Greene · JustGains" },
+  { i: "P", q: "Exceeded expectations", who: "Philippe Tinawi · Real Estate Simulator" },
+  { i: "S", q: "Very responsive, quick to resolve feedback", who: "Steve Ferris · Backlight" },
   { i: "D", q: "I 100% recommend her", who: "Davide Petruzzi · OrygoAI" },
-  { i: "J", q: "Only one of 10+ developers to get the project running", who: "James Greene · JustGains" },
-  { i: "A", q: "Communicated well, completed this project quickly", who: "Arthur Dick · Ad Studio One" },
-  { i: "D", q: "A great developer and an amazing professional", who: "Davide Petruzzi · OrygoAI" },
+  { i: "L", q: "A pleasure to work with", who: "Lucy Heskins · Oh Blimey" },
+  { i: "A", q: "Paying close attention to so many details", who: "Arthur Dick · Ad Studio One" },
 ];
 
 function Chip({ i, q, who }: { i: string; q: string; who: string }) {
@@ -51,10 +53,12 @@ export default function ContactPage() {
       </section>
 
       {/* Testimonial strip */}
-      <section className="overflow-hidden px-5 pb-[60px] md:px-10 md:pb-[88px]">
-        <div className="mx-auto max-w-[1200px]">
+      {/* Full-bleed: the band sits outside the 1200px container so the
+          gradient runs edge to edge at any width. */}
+      <section className="overflow-hidden pb-[60px] md:pb-[88px]">
+        <div className="w-full">
           <div
-            className="-mx-5 overflow-hidden py-12 md:-mx-10 md:py-[72px]"
+            className="overflow-hidden py-12 md:py-[72px]"
             style={{
               backgroundImage:
                 "linear-gradient(100deg,rgba(238,230,255,.85),rgba(255,249,242,.7) 50%,rgba(255,227,236,.75))",

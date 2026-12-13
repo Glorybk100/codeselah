@@ -4,28 +4,40 @@ import { useRef } from "react";
 import Link from "next/link";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import Shot from "@/components/ui/Shot";
+import Mockup, { TallMockup } from "@/components/ui/Mockup";
+import DancePhones from "@/components/work/DancePhones";
+import DiscoverPhone from "@/components/work/DiscoverPhone";
+import { cover, getProject, nextProject, screens } from "@/lib/projects";
 
 const STEPS = [
-  { n: "1", h: "Upload", p: "Coach drops in a PDF, doc or sheet." },
-  { n: "2", h: "Read", p: "Each page becomes an image that AI vision reads." },
-  { n: "3", h: "Map", p: "Exercises, sets and reps are matched to the library." },
-  { n: "4", h: "Ready", p: "A full program appears, ready to assign." },
-];
-
-const SCREENS = [
-  { t: "Upload anything", p: "Coaches drag in the file they already have. No templates." },
-  { t: "Review the program", p: "Every week, exercise and set, matched to the library." },
-  { t: "Assign to clients", p: "One tap and the program lands in the client app." },
+  { n: "1", h: "Upload", p: "The coach drops in a PDF, text or CSV. No templates." },
+  {
+    n: "2",
+    h: "Read",
+    p: "For PDFs, each page becomes an image that AI vision reads, tables and all. For CSVs, each cell is read and AI makes sense of it. For text, AI reads it and makes sense of it.",
+  },
+  {
+    n: "3",
+    h: "Map",
+    p: "Exercises, sets and reps are shaped into a JustGains program, then matched to the JustGains exercise library.",
+  },
+  { n: "4", h: "Ready", p: "A complete program appears, ready to assign and use." },
 ];
 
 const RESULTS = [
   { b: "70+", s: "Programs imported", num: 70, suffix: "+" },
-  { b: "Hours → min", s: "Time per program" },
-  { b: "0", s: "Manual checks", num: 0 },
+  { b: "Hours → one upload", s: "Per program" },
+  { b: "Fewer", s: "Manual checks" },
 ];
 
-export default function CaseStudy() {
+export default function CaseStudy({ slug }: { slug: string }) {
   const root = useRef<HTMLElement>(null);
+  const project = getProject(slug);
+  const next = nextProject(slug);
+  const isImporter = slug === "ai-program-importer";
+  const isDance = slug === "dance-and-activity-tracking";
+  const SCREENS = project ? screens(project) : [];
+  const heroCover = project ? cover(project, "hero") : null;
 
   useGSAP(
     () => {
@@ -108,6 +120,9 @@ export default function CaseStudy() {
         });
       });
 
+      // Phone-only screens (Dance & activities) drift in as they arrive
+      gsap.from(".cs-phone", { y: 36, autoAlpha: 0, duration: 0.7, ease: "power3.out", stagger: 0.14, scrollTrigger: { trigger: ".cs-screens", start: "top 75%" } });
+
       // Next project slides in on the line
       gsap.from(".cs-next", { x: -30, autoAlpha: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: ".cs-next", start: "top 88%" } });
     },
@@ -115,6 +130,22 @@ export default function CaseStudy() {
   );
 
   const num = "font-serif text-[30px] italic text-lilac-num leading-none";
+
+  // Only the AI Program Importer has approved case-study copy. Other projects
+  // show their own hero facts; the body below is still the importer's.
+  const FACTS: [string, string][] = isImporter
+    ? [
+        ["Client", "JustGains"],
+        ["Role", "Design + build"],
+        ["Stack", "AI vision, C#, React"],
+        ["Result", "70+ programs imported"],
+      ]
+    : [
+        ...(project?.client ? ([["Client", project.client]] as [string, string][]) : []),
+        ["Type", project?.type ?? ""],
+        ["Year", project?.year ?? ""],
+        ["Stack", project?.tags.join(", ") ?? ""],
+      ];
 
   return (
     <main ref={root}>
@@ -124,25 +155,19 @@ export default function CaseStudy() {
           <div className="grid items-end gap-7 md:grid-cols-[1.3fr_1fr] md:gap-14">
             <div className="flex flex-col gap-5">
               <span className="text-[13px] font-bold uppercase tracking-[.14em] text-plum">
-                Case study · AI tool
+                Case study{project ? ` · ${project.type}` : ""}
               </span>
               <h1 className="m-0 font-serif text-[52px] font-bold leading-[.95] md:text-[110px]">
-                AI Program
-                <br />
-                Importer
+                {project?.title ?? "Case study"}
               </h1>
               <p className="m-0 text-[18px] leading-[1.65]">
-                Coaches upload a plan in any format. The importer reads it page by
-                page and builds the program for them.
+                {isImporter
+                  ? "Coaches or users upload a training plan in any format. The importer reads it page by page and builds the program for them."
+                  : project?.line}
               </p>
             </div>
             <div className="cs-facts flex flex-col gap-4 rounded-[24px] border border-ink/[.05] bg-white p-7 shadow-[0_18px_50px_rgba(46,31,71,.07)]">
-              {[
-                ["Client", "JustGains"],
-                ["Role", "Design + build"],
-                ["Stack", "AI vision, C#, React"],
-                ["Result", "70+ programs"],
-              ].map(([k, v], i, a) => (
+              {FACTS.map(([k, v], i, a) => (
                 <div
                   key={k}
                   className={`flex justify-between gap-3 text-[15px] ${
@@ -155,7 +180,20 @@ export default function CaseStudy() {
               ))}
             </div>
           </div>
-          <Shot label="Main screenshot" className="cs-hero-shot aspect-[16/8]" />
+          {heroCover ? (
+            <Mockup
+              src={heroCover}
+              alt={`${project!.title} — main screenshot`}
+              ratio="2 / 1"
+              sizes="(min-width: 768px) 1200px, 100vw"
+              priority
+              className="cs-hero-shot"
+            />
+          ) : isDance ? (
+            <DancePhones ratio="2 / 1" className="cs-hero-shot" sizes="(min-width: 768px) 320px, 28vw" />
+          ) : (
+            <Shot label="Main screenshot" className="cs-hero-shot aspect-[16/8]" />
+          )}
         </div>
       </section>
 
@@ -168,9 +206,9 @@ export default function CaseStudy() {
               The problem
             </h3>
             <p className="m-0 text-[18px] leading-[1.65]">
-              Coaches had training plans in every format: PDFs, Word docs,
-              spreadsheets. Typing one into the app by hand took hours, sometimes
-              days.
+              Coaches or users keep their training plans as PDFs, plain text
+              and spreadsheets, each laid out their own way. Typing one into the
+              app by hand could take hours, sometimes days.
             </p>
           </div>
           <div className="cs-prob-2">
@@ -179,8 +217,10 @@ export default function CaseStudy() {
               What I did
             </h3>
             <p className="m-0 text-[18px] leading-[1.65]">
-              I built an importer that turns each page into an image, reads it with
-              AI vision, and maps every exercise, set and rep into a real program.
+              I designed and built an importer that treats every plan the way a
+              person would. Each page becomes an image, AI reads it, and every
+              exercise, set and rep is mapped into a real program inside
+              JustGains.
             </p>
           </div>
         </div>
@@ -216,7 +256,7 @@ export default function CaseStudy() {
           <div className="flex flex-col gap-5">
             <span className={num}>04</span>
             <p className="cs-pull m-0 font-serif text-[32px] font-medium italic leading-[1.15] md:text-[56px]">
-              {"“Typing one plan into the app took hours. Now it takes minutes.”"
+              {"“Typing one plan into the app took hours, sometimes days. Now it’s one upload.”"
                 .split(" ")
                 .map((w, i) => (
                   <span key={i} className="cs-pull-word inline-block">
@@ -235,10 +275,12 @@ export default function CaseStudy() {
               <span className="text-sm font-medium">programs imported</span>
             </div>
             <div className="flex items-baseline gap-3 border-b border-ink/10 py-3.5">
-              <b className="font-serif text-[48px] font-bold leading-none text-plum">0</b>
+              <b className="font-serif text-[48px] font-bold leading-none text-plum">
+                Fewer
+              </b>
               <span className="text-sm font-medium">manual checks needed</span>
             </div>
-            <span className="text-[13px] text-muted">Still improving it today.</span>
+            <span className="text-[13px] text-muted">Still improving today.</span>
           </div>
         </div>
       </section>
@@ -260,18 +302,72 @@ export default function CaseStudy() {
         </div>
         <div className="hscroll-wrap overflow-hidden">
           <div className="hscroll flex gap-7 px-5 md:px-10">
-            {SCREENS.map((s, i) => (
-              <div key={i} className="flex w-[300px] flex-none flex-col gap-4 md:w-[560px]">
-                <div className="relative h-[210px] md:h-[360px]">
-                  <Shot label={`Desktop screen ${i + 1}`} className="absolute left-0 top-0 h-[88%] w-[88%]" />
-                  <div className="absolute bottom-0 right-0 flex h-[150px] w-[72px] items-center justify-center rounded-2xl border-4 border-ink bg-gradient-to-b from-lilac-pale via-[#FFF9F2] to-[#FFE6EE] text-[9px] text-[#8A7FA0] md:h-[250px] md:w-[120px] md:rounded-[24px] md:border-[6px] md:text-[13px]">
-                    Mobile
+            {SCREENS.length === 0
+              ? [0, 1, 2].map((i) => (
+                  <div key={i} className="flex w-[300px] flex-none flex-col gap-4 md:w-[560px]">
+                    <Shot label={`Screen ${i + 1}`} className="aspect-[16/10]" />
                   </div>
-                </div>
-                <h4 className="m-0 text-lg font-bold">{s.t}</h4>
-                <p className="m-0 text-[15px] leading-[1.55] text-muted">{s.p}</p>
-              </div>
-            ))}
+                ))
+              : SCREENS.map((sc) => (
+                  <div
+                    key={sc.src}
+                    className={`flex flex-none flex-col gap-4 ${
+                      sc.phoneOnly ? "w-[180px] md:w-[280px]" : "w-[300px] md:w-[560px]"
+                    }`}
+                  >
+                    {sc.phoneOnly ? (
+                      <Mockup
+                        src={sc.src}
+                        alt={`${project!.title} — ${sc.title}`}
+                        ratio="1 / 2"
+                        sizes="(min-width: 768px) 280px, 180px"
+                        plain
+                        className="cs-phone h-[320px] md:h-[500px]"
+                      />
+                    ) : sc.tall ? (
+                      // A full-page export: scroll it rather than squash it.
+                      <TallMockup
+                        src={sc.src}
+                        alt={`${project!.title} — ${sc.title}`}
+                        sizes="(min-width: 768px) 560px, 300px"
+                        className="h-[210px] md:h-[360px]"
+                      />
+                    ) : (
+                      <div className="relative h-[210px] md:h-[360px]">
+                        <Mockup
+                          src={sc.src}
+                          alt={`${project!.title} — ${sc.title}`}
+                          ratio="16 / 10"
+                          sizes="(min-width: 768px) 500px, 270px"
+                          className={sc.phone ? "h-[88%] w-[88%]" : "h-full w-full"}
+                        />
+                        {sc.phone && (
+                          <div className="absolute bottom-0 right-0 h-[150px] w-[72px] md:h-[250px] md:w-[120px]">
+                            {/* The Discover screen has a scroll capture. */}
+                            {sc.title === "Discover" ? (
+                              <DiscoverPhone />
+                            ) : (
+                              <Mockup
+                                src={sc.phone}
+                                alt={`${project!.title} — ${sc.title} on a phone`}
+                                ratio="1 / 2"
+                                sizes="(min-width: 768px) 120px, 72px"
+                                plain
+                                className="h-full w-full"
+                              />
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                    <h4 className="m-0 text-lg font-bold">{sc.title}</h4>
+                    {sc.caption && (
+                      <p className="m-0 text-[15px] leading-[1.55] text-muted">
+                        {sc.caption}
+                      </p>
+                    )}
+                  </div>
+                ))}
           </div>
         </div>
       </section>
@@ -305,9 +401,16 @@ export default function CaseStudy() {
               ))}
             </div>
 
+            <p className="m-0 max-w-[820px] text-[18px] leading-[1.65]">
+              Adding coaches&rsquo; and creators&rsquo; programs to the app is
+              now faster and more accurate than doing it by hand, because the
+              importer balances AI with fixed, predictable rules.
+            </p>
+
             <div className="mx-auto flex max-w-[980px] flex-col items-center gap-5 text-center">
               <p className="m-0 font-serif text-[40px] font-medium italic leading-[1.18]">
-                &ldquo;Only one of 10+ developers to get the project running.&rdquo;
+                &ldquo;Out of 10+ devs I&rsquo;ve had work on this project, she
+                was the only one who got up and running without help.&rdquo;
               </p>
               <div className="flex items-center gap-3 text-left">
                 <span className="inline-flex h-[46px] w-[46px] items-center justify-center rounded-full bg-lilac-pale font-serif text-xl font-bold text-plum">
@@ -321,7 +424,7 @@ export default function CaseStudy() {
             </div>
 
             <Link
-              href="/work/real-estate-simulator"
+              href={`/work/${next.slug}`}
               className="cs-next flex items-center justify-between gap-5 border-y border-ink/[.12] py-9"
             >
               <div className="flex flex-col gap-2">
@@ -329,7 +432,7 @@ export default function CaseStudy() {
                   Next project
                 </span>
                 <span className="font-serif text-[38px] font-bold leading-none md:text-[72px]">
-                  Real Estate Simulator
+                  {next.title}
                 </span>
               </div>
               <span className="inline-flex h-16 w-16 flex-none items-center justify-center rounded-full border border-ink/[.18] text-xl">

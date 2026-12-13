@@ -4,18 +4,10 @@ import { useRef, useState, useLayoutEffect } from "react";
 import Link from "next/link";
 import { gsap, useGSAP } from "@/lib/gsap";
 import Shot from "@/components/ui/Shot";
+import Mockup from "@/components/ui/Mockup";
+import DancePhones from "@/components/work/DancePhones";
 import Pill from "@/components/ui/Pill";
-
-const FILTERS = ["All", "AI tools", "Web apps", "Calculators", "Websites"];
-
-const PROJECTS = [
-  { slug: "ai-program-importer", client: "JustGains · AI tool", year: "2025", title: "AI Program Importer", pills: ["AI vision", "C#", "React"], cat: "AI tools" },
-  { slug: "real-estate-simulator", client: "Philippe Tinawi · Web app", year: "2025", title: "Real Estate Simulator", pills: ["Next.js", "Supabase", "TypeScript"], cat: "Web apps" },
-  { slug: "saas-pricing-calculator", client: "Oh Blimey · Calculator", year: "2025", title: "SaaS Pricing Calculator", pills: ["React", "Tailwind", "Pricing logic"], cat: "Calculators" },
-  { slug: "reddit-insights", client: "OrygoAI · AI SaaS", year: "2024", title: "Reddit Insights", pills: ["Auth", "Reddit API", "Node.js"], cat: "AI tools" },
-  { slug: "media-asset-quiz", client: "[Client] · Quiz", year: "2024", title: "Media Asset Quiz", pills: ["React", "Logic"], cat: "Calculators" },
-  { slug: "wordpress-sites", client: "TalentTent · Syncurio · Websites", year: "2023", title: "WordPress Sites", pills: ["WordPress", "PHP"], cat: "Websites" },
-];
+import { FILTERS, PROJECTS, metaLine, cover } from "@/lib/projects";
 
 export default function WorkContent() {
   const root = useRef<HTMLElement>(null);
@@ -67,7 +59,7 @@ export default function WorkContent() {
           <div className="mb-7 flex flex-col items-start gap-3.5 md:mb-11 md:flex-row md:items-end md:justify-between md:gap-6">
             <div className="flex flex-col gap-3">
               <span className="text-[13px] font-bold uppercase tracking-[.14em] text-plum">
-                Projects · 2023 to now
+                Projects
               </span>
               <h1 className="work-title m-0 font-serif text-[52px] font-bold leading-[.95] text-ink md:text-[110px]">
                 All work{" "}
@@ -77,8 +69,8 @@ export default function WorkContent() {
               </h1>
             </div>
             <p className="m-0 max-w-[400px] text-[17px] leading-[1.6] text-muted">
-              Every project here was designed and built with care, from the first
-              sketch to the last pixel.
+              Web apps, AI tools and websites, each one built with care from
+              the first design draft to the last line of code.
             </p>
           </div>
 
@@ -118,17 +110,29 @@ export default function WorkContent() {
                 className="wcard group flex flex-col gap-4"
               >
                 <div className="overflow-hidden rounded-[20px]">
-                  <Shot className="aspect-[4/3] transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
+                  {cover(p, "work") ? (
+                    <Mockup
+                      src={cover(p, "work")!}
+                      alt={`${p.title} — screenshot`}
+                      ratio="4 / 3"
+                      sizes="(min-width: 768px) 586px, 100vw"
+                      className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    />
+                  ) : p.slug === "dance-and-activity-tracking" ? (
+                    <DancePhones ratio="4 / 3" className="transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
+                  ) : (
+                    <Shot className="aspect-[4/3] transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
+                  )}
                 </div>
                 <div className="flex justify-between gap-3 text-sm text-muted">
-                  <span>{p.client}</span>
+                  <span>{metaLine(p)}</span>
                   <span>{p.year}</span>
                 </div>
                 <h3 className="m-0 font-serif text-[30px] font-bold leading-none md:text-[40px]">
                   {p.title}
                 </h3>
                 <div className="flex flex-wrap gap-2">
-                  {p.pills.map((pill) => (
+                  {p.tags.map((pill) => (
                     <Pill key={pill}>{pill}</Pill>
                   ))}
                 </div>
