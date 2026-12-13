@@ -29,11 +29,12 @@ export default function Cursor() {
     const dot = dotRef.current!;
     const ring = ringRef.current!;
 
-    // Dot follows tightly, ring trails with a gentle lag.
-    const dotX = gsap.quickTo(dot, "x", { duration: 0.15, ease: "power3" });
-    const dotY = gsap.quickTo(dot, "y", { duration: 0.15, ease: "power3" });
-    const ringX = gsap.quickTo(ring, "x", { duration: 0.45, ease: "power3" });
-    const ringY = gsap.quickTo(ring, "y", { duration: 0.45, ease: "power3" });
+    // The dot sits exactly on the pointer — tweening it only reads as lag.
+    // Only the ring trails, and just enough to feel soft.
+    const dotX = gsap.quickSetter(dot, "x", "px") as (v: number) => void;
+    const dotY = gsap.quickSetter(dot, "y", "px") as (v: number) => void;
+    const ringX = gsap.quickTo(ring, "x", { duration: 0.22, ease: "power2.out" });
+    const ringY = gsap.quickTo(ring, "y", { duration: 0.22, ease: "power2.out" });
 
     let first = true;
     const move = (e: MouseEvent) => {
