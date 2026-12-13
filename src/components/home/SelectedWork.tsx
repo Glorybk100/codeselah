@@ -94,6 +94,7 @@ export default function SelectedWork() {
             >
               <Shot
                 data-cursor="view"
+                data-tilt
                 className={`fw-shot aspect-[16/10] ${
                   p.rev ? "md:order-2" : ""
                 }`}

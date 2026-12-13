@@ -33,15 +33,18 @@ export default function Button({
   ...rest
 }: Props) {
   const cls = `${styles[variant]} ${className}`.trim();
+  // Buttons lean slightly towards the cursor (see MotionExtras). Text links
+  // stay put — a leaning line of text reads as a glitch.
+  const magnetic = variant !== "link" ? true : undefined;
   if (href) {
     return (
-      <Link href={href} className={cls}>
+      <Link href={href} className={cls} data-magnetic={magnetic}>
         {children}
       </Link>
     );
   }
   return (
-    <button className={cls} {...rest}>
+    <button className={cls} data-magnetic={magnetic} {...rest}>
       {children}
     </button>
   );

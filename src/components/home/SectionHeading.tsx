@@ -16,7 +16,7 @@ export default function SectionHeading({
         <span className="text-[13px] font-bold uppercase tracking-[.14em] text-plum">
           {eyebrow}
         </span>
-        <h2 className="m-0 font-serif text-[44px] font-bold leading-[1.02] text-ink md:text-[72px]">
+        <h2 data-words className="m-0 font-serif text-[44px] font-bold leading-[1.02] text-ink md:text-[72px]">
           {title}
         </h2>
       </div>

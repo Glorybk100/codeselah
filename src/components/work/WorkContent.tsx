@@ -114,6 +114,7 @@ export default function WorkContent() {
                 key={p.slug}
                 href={`/work/${p.slug}`}
                 data-cursor="view"
+                data-tilt
                 className="wcard group flex flex-col gap-4"
               >
                 <div className="overflow-hidden rounded-[20px]">

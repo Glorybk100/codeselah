@@ -18,13 +18,22 @@
 
 html { background: var(--color-paper); }
 body {
+  position: relative;
   font-family: var(--font-sans);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
-  /* Default page glows (home values). Anchored to page corners, not the
-     viewport, so they sit over the full scroll height — a few, never flooding.
-     Pages with a different glow set override via a data-glows wrapper later. */
   background-color: var(--color-paper);
+}
+/* Default page glows (home values). Anchored to page corners, not the
+   viewport, so they sit over the full scroll height — a few, never flooding.
+   They live on their own layer so the slow drift below is a cheap composited
+   transform instead of repainting the whole page. */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image:
     radial-gradient(circle at 94% 3%, rgba(217,204,255,.55), transparent 14%),  /* lilac, top right */
     radial-gradient(circle at 99% 9%, rgba(255,182,208,.45), transparent 12%),  /* pink, top right */
@@ -32,6 +41,8 @@ body {
     radial-gradient(circle at 8% 55%, rgba(255,182,208,.4), transparent 11%),   /* pink, mid left */
     radial-gradient(circle at 95% 95%, rgba(217,204,255,.5), transparent 12%);  /* lilac, bottom right */
   background-repeat: no-repeat;
+  will-change: transform;
+  animation: glow-drift 48s ease-in-out infinite;
 }
 h1, h2, h3 { font-family: var(--font-serif); font-weight: 700; line-height: .95; }
 ::selection { background: var(--color-lilac); }
@@ -48,6 +59,17 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 700; line-height: .95;
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-14px); }
 }
+/* Glows drift very slowly, so the page never feels completely still */
+@keyframes glow-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.02); }
+  33%  { transform: translate3d(1.2%, -0.8%, 0) scale(1.05); }
+  66%  { transform: translate3d(-1%, 0.9%, 0) scale(1.03); }
+}
+/* Soft fade when moving between pages (opacity only — a transform here would
+   break the fixed reading-progress bar and every ScrollTrigger pin) */
+@keyframes page-fade { from { opacity: 0; } to { opacity: 1; } }
+.page-fade { animation: page-fade .42s ease-out both; }
+
 @keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 .anim-pulse { animation: pulse-dot 2.4s ease-in-out infinite; }
@@ -56,7 +78,8 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 700; line-height: .95;
 .marquee-r { animation: marquee-right 32s linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .anim-pulse, .anim-float, .marquee-l, .marquee-r { animation: none; }
+  .anim-pulse, .anim-float, .marquee-l, .marquee-r, .page-fade { animation: none; }
+  body::before { animation: none; transform: none; will-change: auto; }
 }
 
 /* Lenis smooth scroll */
