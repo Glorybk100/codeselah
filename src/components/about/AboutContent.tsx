@@ -6,10 +6,10 @@ import Image from "next/image";
 import Button from "@/components/ui/Button";
 
 const STICKERS = [
-  { label: "✦ Full-stack dev", pos: "left-[-28px] top-[20%]", rot: "-6deg" },
-  { label: "♪ Dancer", pos: "right-[-24px] top-[38%]", rot: "5deg" },
-  { label: "❦ Reader", pos: "left-[-18px] bottom-[24%]", rot: "4deg" },
-  { label: "¡ Language learner", pos: "right-[-30px] bottom-[9%]", rot: "-4deg" },
+  { label: "✦ Full-stack dev", pos: "left-[-10px] top-[20%] md:left-[-28px]", rot: "-6deg" },
+  { label: "♪ Dancer", pos: "right-[-10px] top-[38%] md:right-[-24px]", rot: "5deg" },
+  { label: "❦ Reader", pos: "left-[-10px] bottom-[24%] md:left-[-18px]", rot: "4deg" },
+  { label: "¡ Language learner", pos: "right-[-10px] bottom-[9%] md:right-[-30px]", rot: "-4deg" },
 ];
 
 // Glory's copy gives a year and a paragraph per entry, no separate title.

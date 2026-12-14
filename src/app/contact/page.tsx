@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/contact/ContactForm";
+import Avatar from "@/components/ui/Avatar";
 
 export const metadata: Metadata = {
   title: "Say hello · Glory",
@@ -8,20 +9,18 @@ export const metadata: Metadata = {
 
 // Short lines from the home page testimonials (real client quotes).
 const CHIPS = [
-  { i: "J", q: "The only one who got up and running without help", who: "James Greene · JustGains" },
-  { i: "P", q: "Exceeded expectations", who: "Philippe Tinawi · Real Estate Simulator" },
-  { i: "S", q: "Very responsive, quick to resolve feedback", who: "Steve Ferris · Backlight" },
-  { i: "D", q: "I 100% recommend her", who: "Davide Petruzzi · OrygoAI" },
-  { i: "L", q: "A pleasure to work with", who: "Lucy Heskins · Oh Blimey" },
-  { i: "A", q: "Paying close attention to so many details", who: "Arthur Dick · Ad Studio One" },
+  { name: "James Greene", q: "The only one who got up and running without help", who: "James Greene · JustGains" },
+  { name: "Philippe Tinawi", q: "Exceeded expectations", who: "Philippe Tinawi · Real Estate Simulator" },
+  { name: "Steve Ferris", q: "Very responsive, quick to resolve feedback", who: "Steve Ferris · Backlight" },
+  { name: "Davide Petruzzi", q: "I 100% recommend her", who: "Davide Petruzzi · OrygoAI" },
+  { name: "Lucy Heskins", q: "A pleasure to work with", who: "Lucy Heskins · Oh Blimey" },
+  { name: "Arthur Dick", q: "Paying close attention to so many details", who: "Arthur Dick · Ad Studio One" },
 ];
 
-function Chip({ i, q, who }: { i: string; q: string; who: string }) {
+function Chip({ name, q, who }: { name: string; q: string; who: string }) {
   return (
     <span className="inline-flex flex-none items-center gap-3.5 rounded-full bg-white py-3.5 pl-3.5 pr-[26px] text-base shadow-[0_10px_30px_rgba(46,31,71,.06)]">
-      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-lilac-pale font-serif text-lg font-bold text-plum">
-        {i}
-      </span>
+      <Avatar name={name} size={40} className="text-lg" />
       <span className="flex flex-col">
         <i className="font-serif text-[22px]">“{q}”</i>
         <small className="text-[13px] text-muted">{who}</small>

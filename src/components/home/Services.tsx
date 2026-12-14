@@ -2,12 +2,13 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { gsap, useGSAP } from "@/lib/gsap";
 import SectionHeading from "./SectionHeading";
 import Shot from "@/components/ui/Shot";
 import Pill from "@/components/ui/Pill";
-import Mockup from "@/components/ui/Mockup";
 import { cover, getProject, metaLine } from "@/lib/projects";
+import { CASE_STUDIES } from "@/content/case-studies";
 
 const SERVICES = [
   {
@@ -115,17 +116,28 @@ export default function Services() {
                           Recent example
                         </span>
                         <Link
-                          href={`/work/${s.example}`}
+                          href={
+                            CASE_STUDIES[s.example] ? `/work/${s.example}` : "/work"
+                          }
                           className="flex items-center gap-3.5"
                         >
-                          {cover(getProject(s.example)!, "work") ? (
-                            <Mockup
-                              src={cover(getProject(s.example)!, "work")!}
-                              alt={`${getProject(s.example)!.title} — screenshot`}
-                              ratio="3 / 2"
-                              sizes="120px"
-                              className="h-20 w-[120px] flex-none !rounded-xl"
-                            />
+                          {cover(getProject(s.example)!) ? (
+                            <span
+                              className="relative h-20 w-[120px] flex-none overflow-hidden rounded-xl"
+                              style={{
+                                backgroundImage:
+                                  "linear-gradient(140deg,#F4EEFF 0%,#FBF3F8 55%,#FFF4E3 100%)",
+                              }}
+                            >
+                              <Image
+                                src={cover(getProject(s.example)!)!.src}
+                                alt=""
+                                fill
+                                sizes="120px"
+                                quality={90}
+                                className="object-cover object-left-top"
+                              />
+                            </span>
                           ) : (
                             <Shot label="" className="h-20 w-[120px] flex-none rounded-xl" />
                           )}

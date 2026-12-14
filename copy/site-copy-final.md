@@ -107,7 +107,7 @@ Items marked **[CHECK]** are small polish or open points, listed again at the bo
 **Project cards** (name · client · type · year: line · tags)
 1. **AI Program Importer** · JustGains · AI tool · 2026: Turns any training plan, PDF, text or spreadsheet, into a ready-to-use program. AI reads each page like a coach would. Tags: AI vision · C# · React
 2. **Workout Importer** · JustGains · Data + AI · 2025: Brings people's full workout history over from other fitness apps, so switching costs them nothing. Tags: C# · React · Data
-3. **Dance & activity tracking** · JustGains · Feature · 2026: Lets dancers and athletes log sessions that aren't sets and reps, built by a dancer who needed it. Tags: C# · React · Mobile
+3. **Activity tracking** · JustGains · Feature · 2026: Lets people track the activities that aren't sets and reps, from dance and swimming to gymnastics and basketball. Tags: C# · React · Mobile _(renamed and relined by `copy/case-studies.md`)_
 4. **AI exercise matching** · JustGains · AI · 2026: Matches exercises from other apps to the JustGains library, even when every app names them differently. Tags: LLMs · Matching · C#
 5. **Real Estate Simulator** · Philippe Tinawi · Web app · 2025: Multi-year cash flow, returns and refinancing scenarios for property investors, with PDF and CSV exports. Tags: Next.js · Supabase · TypeScript
 6. **SaaS Pricing Calculator** · Oh Blimey · Calculator · 2025: Helps SaaS founders find their price using the Van Westendorp method, with live charts. Tags: JavaScript · Chart.js · Squarespace

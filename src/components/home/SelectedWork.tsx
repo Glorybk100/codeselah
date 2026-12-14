@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import SectionHeading from "./SectionHeading";
 import Shot from "@/components/ui/Shot";
-import Mockup from "@/components/ui/Mockup";
+import ProjectCover from "@/components/work/ProjectCover";
 import { cover, getProject } from "@/lib/projects";
 import Button from "@/components/ui/Button";
 import Pill from "@/components/ui/Pill";
@@ -90,7 +90,7 @@ export default function SelectedWork() {
           intro="A few projects I'm proud of, from AI tools to full web apps."
         />
         <div className="flex flex-col gap-[72px]">
-          {PROJECTS.map((p) => (
+          {PROJECTS.map((p, i) => (
             <div
               key={p.num}
               data-rev={p.rev}
@@ -100,15 +100,15 @@ export default function SelectedWork() {
             >
               <div
                 data-cursor="view"
-                data-tilt
                 className={`fw-shot ${p.rev ? "md:order-2" : ""}`}
               >
-                {cover(getProject(p.slug)!, "home") ? (
-                  <Mockup
-                    src={cover(getProject(p.slug)!, "home")!}
+                {cover(getProject(p.slug)!) ? (
+                  <ProjectCover
+                    cover={cover(getProject(p.slug)!)!}
                     alt={`${p.title} — screenshot`}
                     ratio="16 / 10"
                     sizes="(min-width: 768px) 640px, 100vw"
+                    pink={i % 2 === 1}
                   />
                 ) : (
                   <Shot className="aspect-[16/10]" />

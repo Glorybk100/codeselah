@@ -4,10 +4,10 @@ import { useRef, useState, useLayoutEffect } from "react";
 import Link from "next/link";
 import { gsap, useGSAP } from "@/lib/gsap";
 import Shot from "@/components/ui/Shot";
-import Mockup from "@/components/ui/Mockup";
-import DancePhones from "@/components/work/DancePhones";
+import ProjectCover from "@/components/work/ProjectCover";
 import Pill from "@/components/ui/Pill";
 import { FILTERS, PROJECTS, metaLine, cover } from "@/lib/projects";
+import { CASE_STUDIES } from "@/content/case-studies";
 
 export default function WorkContent() {
   const root = useRef<HTMLElement>(null);
@@ -101,29 +101,25 @@ export default function WorkContent() {
       <section className="px-5 pb-[60px] pt-0 md:px-10 md:pb-[88px]">
         <div className="mx-auto max-w-[1200px]">
           <div className="wgrid grid grid-cols-1 gap-x-7 gap-y-10 md:grid-cols-2">
-            {visible.map((p) => (
-              <Link
-                key={p.slug}
-                href={`/work/${p.slug}`}
-                data-cursor="view"
-                data-tilt
-                className="wcard group flex flex-col gap-4"
-              >
-                <div className="overflow-hidden rounded-[20px]">
-                  {cover(p, "work") ? (
-                    <Mockup
-                      src={cover(p, "work")!}
-                      alt={`${p.title} — screenshot`}
-                      ratio="4 / 3"
-                      sizes="(min-width: 768px) 586px, 100vw"
-                      className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                    />
-                  ) : p.slug === "dance-and-activity-tracking" ? (
-                    <DancePhones ratio="4 / 3" className="transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
-                  ) : (
-                    <Shot className="aspect-[4/3] transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
-                  )}
-                </div>
+            {visible.map((p, i) => {
+              // codeselah.com, TalentTent and Syncurio have no detail page yet,
+              // so their cards aren't links.
+              const hasPage = !!CASE_STUDIES[p.slug];
+              const body = (
+                <>
+                {cover(p) ? (
+                  <ProjectCover
+                    cover={cover(p)!}
+                    alt={`${p.title} — screenshot`}
+                    ratio="4 / 3"
+                    sizes="(min-width: 768px) 586px, 100vw"
+                    pink={i % 2 === 1}
+                  />
+                ) : (
+                  <div className="overflow-hidden rounded-[22px]">
+                    <Shot className="aspect-[4/3]" />
+                  </div>
+                )}
                 <div className="flex justify-between gap-3 text-sm text-muted">
                   <span>{metaLine(p)}</span>
                   <span>{p.year}</span>
@@ -136,8 +132,23 @@ export default function WorkContent() {
                     <Pill key={pill}>{pill}</Pill>
                   ))}
                 </div>
-              </Link>
-            ))}
+                </>
+              );
+              return hasPage ? (
+                <Link
+                  key={p.slug}
+                  href={`/work/${p.slug}`}
+                  data-cursor="view"
+                  className="wcard flex flex-col gap-4"
+                >
+                  {body}
+                </Link>
+              ) : (
+                <div key={p.slug} className="wcard flex flex-col gap-4">
+                  {body}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

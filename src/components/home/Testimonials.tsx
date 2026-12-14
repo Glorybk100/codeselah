@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import SectionHeading from "./SectionHeading";
+import Avatar from "@/components/ui/Avatar";
 
 // Real client quotes. Word for word — never reword these.
 const QUOTES = [
@@ -106,9 +107,7 @@ export default function Testimonials() {
             ))}
           </p>
           <div className="flex items-center gap-3 text-left">
-            <span className="inline-flex h-[46px] w-[46px] items-center justify-center rounded-full bg-lilac-pale font-serif text-xl font-bold text-plum">
-              {t.name[0]}
-            </span>
+            <Avatar name={t.name} size={46} className="text-xl" />
             <div>
               <b className="block text-[15px]">{t.name}</b>
               <span className="text-[13px] text-muted">{t.org}</span>

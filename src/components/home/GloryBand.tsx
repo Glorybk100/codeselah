@@ -28,13 +28,13 @@ export default function GloryBand() {
           <p className="m-0 font-serif text-[30px] italic text-plum">
             The best software feels effortless, but it takes effort.
           </p>
-          <div className="flex flex-wrap gap-6 pt-2 md:gap-8">
+          <div className="grid grid-cols-2 gap-x-10 gap-y-8 pt-4 md:max-w-[560px] md:gap-x-16 md:gap-y-10">
             {STATS.map((s) => (
               <div key={s.label} className="flex flex-col">
                 <strong className="font-serif text-[40px] font-bold leading-[1.1] text-plum md:text-[44px]">
                   {s.n}
                 </strong>
-                <span className="max-w-[150px] text-[13px] font-bold uppercase leading-[1.35] tracking-[.06em]">
+                <span className="mt-1 text-[13px] font-bold uppercase leading-[1.35] tracking-[.06em]">
                   {s.label}
                 </span>
               </div>

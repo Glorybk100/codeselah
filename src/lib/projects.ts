@@ -57,15 +57,15 @@ export const PROJECTS: Project[] = [
     assets: "workout-importer",
   },
   {
-    slug: "dance-and-activity-tracking",
-    title: "Dance & activity tracking",
+    slug: "activity-tracking",
+    title: "Activity tracking",
     client: "JustGains",
     type: "Feature",
     year: "2026",
-    line: "Lets dancers and athletes log sessions that aren't sets and reps, built by a dancer who needed it.",
+    line: "Lets people track the activities that aren't sets and reps, from dance and swimming to gymnastics and basketball.",
     tags: ["C#", "React", "Mobile"],
     cat: "Web apps",
-    assets: "dance-and-activities",
+    assets: "activity-tracking",
   },
   {
     slug: "ai-exercise-matching",
@@ -153,140 +153,47 @@ export const PROJECTS: Project[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Mockups. Glory's exported files live in /public/projects/<assets>/ and are
-// the masters: serve them through next/image and never resize them by hand.
+// Mockups. The screens the site serves live in /public/projects-trim/<assets>/.
+// Serve them through next/image and never resize them by hand. (The only thing
+// left under /public/projects/ is the Discover scroll video below.)
 // ---------------------------------------------------------------------------
 
-/** A screen in the case study's "Inside the app" strip. */
-export type Screen = {
-  /** Served path of the desktop (or, for phone-only projects, the main) shot. */
-  src: string;
-  title: string;
-  /** Only where Glory wrote one in the copy doc. */
-  caption?: string;
-  /** A phone shot shown beside the screen, where one exists. */
-  phone?: string;
-  /** A tall full-page export that needs a scrolling frame, not squashing. */
-  tall?: boolean;
-  /** Phone-shaped, so it gets a phone frame rather than a browser one. */
-  phoneOnly?: boolean;
+/** A file inside this project's trimmed-screen folder. */
+const dir = (p: Project, file: string) => `/projects-trim/${p.assets}/${file}`;
+
+/**
+ * The cover screen: ONE real screen per card, shown big and bleeding off the
+ * card's corner (design/pages/covers-a-*.html). Width and height are the file's
+ * real pixel size, so the card can size the screen without a layout shift.
+ */
+export type Cover = { src: string; w: number; h: number; phone?: boolean };
+
+const COVERS: Record<string, Cover> = {
+  "ai-program-importer": { src: "01-upload.png", w: 1500, h: 764 },
+  "workout-importer": { src: "01-upload.png", w: 1136, h: 1060 },
+  // Phone-shaped: centred and taller than the card, so it runs off the bottom.
+  "activity-tracking": { src: "01-all-activities.png", w: 1142, h: 2352, phone: true },
+  "ai-exercise-matching": { src: "03-ai-suggestions.png", w: 1550, h: 569 },
+  "real-estate-simulator": { src: "01-landing.png", w: 1560, h: 809 },
+  "saas-pricing-calculator": { src: "04-price-sensitivity-chart.png", w: 1388, h: 785 },
+  "lead-gen-quiz": { src: "01-quiz-question.png", w: 1560, h: 892 },
+  "orygoai-auth": { src: "03-home.png", w: 1560, h: 626 },
 };
 
-const dir = (p: Project, file: string) => `/projects/${p.assets}/${file}`;
-
-/** The cover for a given slot, or null where Glory has no mockups yet. */
-export const cover = (
-  p: Project,
-  slot: "home" | "work" | "hero"
-): string | null => {
-  if (!p.assets) return null;
-  // Dance & activities has no cover files — it uses its three phones instead.
-  if (p.slug === "dance-and-activity-tracking") return null;
-  const name = {
-    home: "cover-home-16x10-transparent.png",
-    work: "cover-work-4x3-transparent.png",
-    hero: "cover-hero-2x1-transparent.png",
-  }[slot];
-  return dir(p, name);
+/** The cover for a project, or null where Glory has no screens yet. */
+export const cover = (p: Project): Cover | null => {
+  const c = p.assets ? COVERS[p.slug] : undefined;
+  return c ? { ...c, src: dir(p, c.src) } : null;
 };
 
-/** The three phones used in place of a cover for Dance & activities. */
-export const DANCE_PHONES = ["dance", "history", "lap"].map(
-  (n) => `/projects/dance-and-activities/${n}-front.png`
-);
-
-/** The tilted versions, for the scroll drift on the Dance case study. */
-export const DANCE_TILTS = ["dance", "history", "lap"].map(
-  (n) => `/projects/dance-and-activities/${n}-tilt.png`
-);
-
-const IMPORTER_PHONE = "/projects/ai-program-importer-discover-mobile";
-
-/** Screens for the case study strip, in order. Empty where there are none. */
-export const screens = (p: Project): Screen[] => {
-  switch (p.slug) {
-    case "ai-program-importer":
-      return [
-        {
-          src: dir(p, "01-upload-transparent.png"),
-          title: "Upload anything",
-          caption: "Coaches drag in the file they already have.",
-        },
-        { src: dir(p, "02-reading-transparent.png"), title: "Reading" },
-        {
-          src: dir(p, "03-review-matches-transparent.png"),
-          title: "Review matches",
-          caption: "Every week, exercise and set, matched to the library.",
-        },
-        { src: dir(p, "04-program-builder-transparent.png"), title: "Program builder" },
-        { src: dir(p, "05-content-pages-transparent.png"), title: "Content pages" },
-        {
-          src: dir(p, "06-discover-transparent.png"),
-          title: "Discover",
-          phone: `${IMPORTER_PHONE}/discover-phone-01-transparent.png`,
-        },
-      ];
-    case "workout-importer":
-      return [
-        { src: dir(p, "01-upload-transparent.png"), title: "Upload" },
-        { src: dir(p, "02-map-exercises-transparent.png"), title: "Map exercises" },
-        { src: dir(p, "03-submit-transparent.png"), title: "Submit" },
-        { src: dir(p, "04-import-complete-transparent.png"), title: "Import complete" },
-      ];
-    case "ai-exercise-matching":
-      return [
-        { src: dir(p, "01-consolidated-mappings-transparent.png"), title: "Consolidated mappings" },
-        { src: dir(p, "02-caliber-mappings-transparent.png"), title: "Caliber mappings" },
-        { src: dir(p, "03-ai-suggestions-transparent.png"), title: "AI suggestions" },
-      ];
-    case "real-estate-simulator":
-      return [
-        { src: dir(p, "01-landing-transparent.png"), title: "Landing" },
-        { src: dir(p, "02-dashboard-transparent.png"), title: "Dashboard" },
-        { src: dir(p, "03-simulation-type-transparent.png"), title: "Simulation type" },
-        { src: dir(p, "04-financial-details-transparent.png"), title: "Financial details" },
-        { src: dir(p, "05-simulation-results-transparent.png"), title: "Simulation results" },
-        { src: dir(p, "06-saved-simulations-transparent.png"), title: "Saved simulations" },
-      ];
-    case "saas-pricing-calculator":
-      return [
-        { src: dir(p, "01-start-transparent.png"), title: "Start" },
-        { src: dir(p, "02-price-questions-transparent.png"), title: "Price questions" },
-        { src: dir(p, "03-pricing-results-transparent.png"), title: "Pricing results" },
-        { src: dir(p, "04-price-sensitivity-chart-transparent.png"), title: "Price sensitivity chart" },
-        { src: dir(p, "05-email-signup-transparent.png"), title: "Email signup" },
-      ];
-    case "lead-gen-quiz":
-      return [
-        { src: dir(p, "01-quiz-question-transparent.png"), title: "Quiz question" },
-        { src: dir(p, "02-diagnostic-results-transparent.png"), title: "Diagnostic results" },
-        // A 1920x2226 full-page export: show it scrolling, not squashed.
-        { src: dir(p, "03-biggest-wins-transparent.png"), title: "Biggest wins", tall: true },
-      ];
-    case "orygoai-auth":
-      return [
-        { src: dir(p, "01-sign-in-transparent.png"), title: "Sign in" },
-        { src: dir(p, "02-sign-in-filled-transparent.png"), title: "Sign in filled" },
-        { src: dir(p, "03-home-transparent.png"), title: "Home" },
-      ];
-    case "dance-and-activity-tracking":
-      // Phone screens only. The cards and hero use the front views; the strip
-      // uses the tilted ones, which drift in as you reach it.
-      return [
-        { src: dir(p, "dance-tilt.png"), title: "Dance", phoneOnly: true },
-        { src: dir(p, "history-tilt.png"), title: "History", phoneOnly: true },
-        { src: dir(p, "lap-tilt.png"), title: "Lap", phoneOnly: true },
-      ];
-    default:
-      return [];
-  }
-};
+const IMPORTER_PHONE = "/projects-trim/ai-program-importer-discover-mobile";
 
 /** The Discover scroll video, shown inside a phone frame on the importer. */
 export const DISCOVER_VIDEO = {
-  webm: `${IMPORTER_PHONE}/discover-phone-scroll-transparent.webm`,
-  mp4: `${IMPORTER_PHONE}/discover-phone-scroll.mp4`,
-  poster: `${IMPORTER_PHONE}/discover-phone-01-transparent.png`,
+  // The videos only ship untrimmed; the poster is the trimmed still.
+  webm: "/projects/ai-program-importer-discover-mobile/discover-phone-scroll-transparent.webm",
+  mp4: "/projects/ai-program-importer-discover-mobile/discover-phone-scroll.mp4",
+  poster: `${IMPORTER_PHONE}/discover-phone-01.png`,
 };
 
 /** "JustGains · AI tool", or just "Website" where there's no client. */

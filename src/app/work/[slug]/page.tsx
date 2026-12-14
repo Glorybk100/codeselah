@@ -1,27 +1,37 @@
 import type { Metadata } from "next";
 import CaseStudy from "@/components/work/CaseStudy";
-import { PROJECTS } from "@/lib/projects";
+import { notFound } from "next/navigation";
+import { CASE_STUDIES } from "@/content/case-studies";
 
-export const metadata: Metadata = {
-  title: "Case study · Glory",
-  description: "How this project was designed and built.",
-};
+// Each page gets its own title and description from the approved copy,
+// instead of all eight sharing one.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const cs = CASE_STUDIES[slug];
+  if (!cs) return { title: "Case study · Glory" };
+  return { title: `${cs.title} · Glory`, description: cs.line };
+}
 
 // Known project slugs — prerendered at build so the global nav's usePathname()
 // resolves during prerender (no Suspense boundary needed). Keep in sync with
 // the Work grid.
 export function generateStaticParams() {
-  return PROJECTS.map((p) => ({ slug: p.slug }));
+  return Object.keys(CASE_STUDIES).map((slug) => ({ slug }));
 }
 
-// Template, one per project. Only the AI Program Importer has approved
-// case-study copy so far; the rest render the same template with their own
-// hero, and the body sections stay as placeholders until Glory writes them.
+// One template, filled from copy/case-studies.md via @/content/case-studies.
 export default async function CaseStudyPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  // Only the 8 projects with approved copy have a page. An unknown slug, or
+  // one of the three without a case study, must 404 rather than render a shell.
+  if (!CASE_STUDIES[slug]) notFound();
   return <CaseStudy slug={slug} />;
 }
