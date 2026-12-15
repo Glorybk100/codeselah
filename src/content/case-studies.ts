@@ -404,7 +404,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     glance: [
       { b: "3", s: "ways to sign in" },
-      { b: "Next.js + FastAPI", s: "connected" },
+      { b: "2", s: "codebases connected" },
       { b: "Live", s: "built inside a live product" },
     ],
     resultNumbers: [

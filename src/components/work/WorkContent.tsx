@@ -6,7 +6,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import Shot from "@/components/ui/Shot";
 import ProjectCover from "@/components/work/ProjectCover";
 import Pill from "@/components/ui/Pill";
-import { FILTERS, PROJECTS, metaLine, cover } from "@/lib/projects";
+import { FILTERS, PROJECTS, metaLine, cover, type Category } from "@/lib/projects";
 import { CASE_STUDIES } from "@/content/case-studies";
 
 export default function WorkContent() {
@@ -15,8 +15,17 @@ export default function WorkContent() {
   const [active, setActive] = useState("All");
   const [ink, setInk] = useState({ left: 0, width: 0 });
 
+  // A filtered view shows the category's own projects first (in list order),
+  // then any project that lists it under extraCats.
   const visible =
-    active === "All" ? PROJECTS : PROJECTS.filter((p) => p.cat === active);
+    active === "All"
+      ? PROJECTS
+      : [
+          ...PROJECTS.filter((p) => p.cat === active),
+          ...PROJECTS.filter(
+            (p) => p.cat !== active && p.extraCats?.includes(active as Category)
+          ),
+        ];
 
   // slide the tab underline to the active filter
   useLayoutEffect(() => {

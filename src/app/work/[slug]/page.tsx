@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import CaseStudy from "@/components/work/CaseStudy";
 import { notFound } from "next/navigation";
 import { CASE_STUDIES } from "@/content/case-studies";
+import { getProject } from "@/lib/projects";
+
+// A case study is live only if its project is live (not archived).
+const isLive = (slug: string) => !!CASE_STUDIES[slug] && !!getProject(slug);
 
 // Each page gets its own title and description from the approved copy,
 // instead of all eight sharing one.
@@ -20,7 +24,9 @@ export async function generateMetadata({
 // resolves during prerender (no Suspense boundary needed). Keep in sync with
 // the Work grid.
 export function generateStaticParams() {
-  return Object.keys(CASE_STUDIES).map((slug) => ({ slug }));
+  return Object.keys(CASE_STUDIES)
+    .filter(isLive)
+    .map((slug) => ({ slug }));
 }
 
 // One template, filled from copy/case-studies.md via @/content/case-studies.
@@ -32,6 +38,6 @@ export default async function CaseStudyPage({
   const { slug } = await params;
   // Only the 8 projects with approved copy have a page. An unknown slug, or
   // one of the three without a case study, must 404 rather than render a shell.
-  if (!CASE_STUDIES[slug]) notFound();
+  if (!isLive(slug)) notFound();
   return <CaseStudy slug={slug} />;
 }

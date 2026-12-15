@@ -52,7 +52,7 @@ export default function Hero() {
             ))}
           </h1>
 
-          {/* photo on the arch */}
+          {/* photo */}
           <div
             className="hero-parallax absolute left-1/2 top-[100px] h-[360px] w-[260px] -translate-x-1/2 md:top-auto md:bottom-0 md:h-[500px] md:w-[340px]"
             style={{
@@ -61,10 +61,6 @@ export default function Hero() {
               maskImage: "linear-gradient(to bottom, #000 76%, transparent 100%)",
             }}
           >
-            <div
-              aria-hidden="true"
-              className="absolute bottom-0 left-0 h-[290px] w-[260px] rounded-t-[200px] bg-lilac md:h-[400px] md:w-[340px]"
-            />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/photos/hero.webp"

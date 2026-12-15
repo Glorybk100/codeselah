@@ -28,7 +28,11 @@ const COLS: {
   {
     // The Now column is a status, not navigation — no links.
     heading: "Now",
-    links: [{ label: "Reading Project Hail Mary" }, { label: "Learning Tagalog" }],
+    links: [
+      { label: "Reading Project Hail Mary" },
+      { label: "Learning Tagalog" },
+      { label: "Watching Miss Day and Night" },
+    ],
   },
 ];
 

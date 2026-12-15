@@ -82,6 +82,10 @@ export default function OffscreenTeaser() {
 
       // Languages: each hello fades up in, holds, then leaves upwards.
       const cyc = gsap.timeline({ repeat: -1, paused: true });
+      // Hide every word at the start of each cycle, so a restart can never
+      // leave a stale word showing under the new ones (immediateRender:false
+      // keeps the first hello visible before any hover).
+      cyc.set(q(".hi-word"), { autoAlpha: 0, immediateRender: false }, 0);
       q(".hi-word").forEach((el, i) => {
         cyc.fromTo(
           el,
@@ -133,9 +137,13 @@ export default function OffscreenTeaser() {
         } else {
           root.current!
             .querySelectorAll<HTMLElement>(".hi-word")
-            .forEach((el, i) =>
-              gsap.set(el, { clearProps: "all", autoAlpha: i === 0 ? 1 : 0 })
-            );
+            .forEach((el, i) => {
+              // Clear and set opacity in separate steps: in one set, clearProps
+              // runs last and would strip the autoAlpha we just applied, leaving
+              // every word visible (stacked).
+              gsap.set(el, { clearProps: "all" });
+              gsap.set(el, { autoAlpha: i === 0 ? 1 : 0 });
+            });
         }
       };
 

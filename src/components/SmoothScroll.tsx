@@ -22,7 +22,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     // Reduced motion → native scroll, no Lenis, no GSAP ticker driving.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const l = new Lenis({ lerp: 0.1, smoothWheel: true });
+    const l = new Lenis({ lerp: 0.12, wheelMultiplier: 1.1, smoothWheel: true });
     setLenis(l);
 
     // Keep ScrollTrigger in sync with Lenis, and drive Lenis off GSAP's ticker

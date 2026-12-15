@@ -290,13 +290,13 @@ export default function CaseStudy({ slug }: { slug: string }) {
               className={
                 cs.pullQuote
                   ? ""
-                  : "grid gap-x-10 gap-y-2 md:grid-cols-3 md:items-end"
+                  : "grid gap-x-10 gap-y-2 md:grid-cols-3 md:items-start"
               }
             >
               {cs.glance.map((g, i, a) => (
                 <div
                   key={g.s}
-                  className={`flex items-baseline gap-3 py-3.5 ${
+                  className={`flex flex-col py-3.5 ${
                     cs.pullQuote
                       ? i === 0
                         ? "border-y border-ink/10"
@@ -306,10 +306,12 @@ export default function CaseStudy({ slug }: { slug: string }) {
                         : ""
                   }`}
                 >
-                  <b className="font-serif text-[40px] font-bold leading-none text-plum md:text-[48px]">
+                  <b className="font-serif text-[32px] font-bold leading-[1.05] text-plum md:text-[46px]">
                     {g.b}
                   </b>
-                  <span className="text-sm font-medium">{g.s}</span>
+                  <span className="mt-3.5 text-[13px] font-bold uppercase leading-[1.35] tracking-[.06em]">
+                    {g.s}
+                  </span>
                 </div>
               ))}
             </div>
@@ -459,10 +461,10 @@ export default function CaseStudy({ slug }: { slug: string }) {
               <div className="flex flex-wrap justify-between gap-6 md:gap-10">
                 {cs.resultNumbers.map((r) => (
                   <div key={r.s} className="flex max-w-[320px] flex-col">
-                    <b className="font-serif text-[40px] font-bold leading-none text-plum md:text-[56px]">
+                    <b className="font-serif text-[32px] font-bold leading-[1.05] text-plum md:text-[46px]">
                       {r.b}
                     </b>
-                    <span className="mt-1 text-[13px] font-bold uppercase leading-[1.35] tracking-[.06em]">
+                    <span className="mt-3.5 text-[13px] font-bold uppercase leading-[1.35] tracking-[.06em]">
                       {r.s}
                     </span>
                   </div>

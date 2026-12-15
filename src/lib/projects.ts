@@ -6,6 +6,7 @@
 export type Category =
   | "AI & automation"
   | "Web apps"
+  | "Mobile"
   | "Calculators & tools"
   | "Websites";
 
@@ -20,20 +21,30 @@ export type Project = {
   /** The one-line description from the copy doc. */
   line: string;
   tags: string[];
+  /** The project's primary category — where it sits in the "All" ordering. */
   cat: Category;
+  /** Extra categories it should also appear under when that filter is picked,
+   *  without changing its primary category. Listed after the primary ones. */
+  extraCats?: Category[];
   /** Folder under /public/projects holding the mockups, when Glory has them. */
   assets?: string;
+  /** Archived: kept in the data but hidden everywhere on the site. Remove this
+   *  flag (or set it false) to bring the project back. */
+  archived?: boolean;
 };
 
 export const FILTERS: ["All", ...Category[]] = [
   "All",
   "AI & automation",
   "Web apps",
+  "Mobile",
   "Calculators & tools",
   "Websites",
 ];
 
-export const PROJECTS: Project[] = [
+// The full list, archived entries included. `PROJECTS` (exported below) is the
+// live list the site renders; it drops anything marked `archived`.
+const ALL_PROJECTS: Project[] = [
   {
     slug: "ai-program-importer",
     title: "AI Program Importer",
@@ -43,6 +54,7 @@ export const PROJECTS: Project[] = [
     line: "Turns any training plan, PDF, text or spreadsheet, into a ready-to-use program. AI reads each page like a coach would.",
     tags: ["AI vision", "C#", "React"],
     cat: "AI & automation",
+    extraCats: ["Web apps", "Calculators & tools"],
     assets: "ai-program-importer",
   },
   {
@@ -54,6 +66,7 @@ export const PROJECTS: Project[] = [
     line: "Brings people's full workout history over from other fitness apps, so switching costs them nothing.",
     tags: ["C#", "React", "Data"],
     cat: "AI & automation",
+    extraCats: ["Web apps"],
     assets: "workout-importer",
   },
   {
@@ -64,7 +77,7 @@ export const PROJECTS: Project[] = [
     year: "2026",
     line: "Lets people track the activities that aren't sets and reps, from dance and swimming to gymnastics and basketball.",
     tags: ["C#", "React", "Mobile"],
-    cat: "Web apps",
+    cat: "Mobile",
     assets: "activity-tracking",
   },
   {
@@ -77,6 +90,7 @@ export const PROJECTS: Project[] = [
     tags: ["LLMs", "Matching", "C#"],
     cat: "AI & automation",
     assets: "ai-exercise-matching",
+    archived: true,
   },
   {
     slug: "real-estate-simulator",
@@ -151,6 +165,9 @@ export const PROJECTS: Project[] = [
     cat: "Websites",
   },
 ];
+
+/** The live projects the site shows, in order — archived entries removed. */
+export const PROJECTS: Project[] = ALL_PROJECTS.filter((p) => !p.archived);
 
 // ---------------------------------------------------------------------------
 // Mockups. The screens the site serves live in /public/projects-trim/<assets>/.
