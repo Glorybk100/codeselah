@@ -111,8 +111,8 @@ export default function WorkContent() {
         <div className="mx-auto max-w-[1200px]">
           <div className="wgrid grid grid-cols-1 gap-x-7 gap-y-10 md:grid-cols-2">
             {visible.map((p, i) => {
-              // codeselah.com, TalentTent and Syncurio have no detail page yet,
-              // so their cards aren't links.
+              // A card links to its detail page when the project has approved
+              // case study copy; otherwise it's a plain card.
               const hasPage = !!CASE_STUDIES[p.slug];
               const body = (
                 <>

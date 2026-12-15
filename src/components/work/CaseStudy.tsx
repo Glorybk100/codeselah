@@ -7,7 +7,7 @@ import Shot from "@/components/ui/Shot";
 import ProjectCover from "@/components/work/ProjectCover";
 import DiscoverPhone from "@/components/work/DiscoverPhone";
 import Image from "next/image";
-import { cover, getProject, nextProject } from "@/lib/projects";
+import { cover, getProject, nextProject, PROJECTS } from "@/lib/projects";
 import { SCREENS as ALL_SCREENS, PHONE_ONLY } from "@/content/screens";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { useLenis } from "@/components/SmoothScroll";
@@ -22,6 +22,16 @@ export default function CaseStudy({ slug }: { slug: string }) {
   const SCREENS = ALL_SCREENS[slug] ?? [];
   const phoneOnly = PHONE_ONLY.has(slug);
   const heroCover = project ? cover(project) : null;
+
+  // The lighter layout for the website build jobs (Talent Tent, Syncurio).
+  const isWebsite = cs.kind === "website";
+  // The screens section is 05 "Inside the …" on the full layout, 03 "A look at
+  // the site" on the lighter one.
+  const screensNum = isWebsite ? "03" : "05";
+  const screensHeading = isWebsite
+    ? "A look at the site"
+    : cs.screensTitle ?? "Inside the app";
+  const resultNum = isWebsite ? "04" : "06";
 
   useGSAP(
     () => {
@@ -45,23 +55,27 @@ export default function CaseStudy({ slug }: { slug: string }) {
       gsap.from(".cs-prob-1", { x: -50, autoAlpha: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: ".cs-two", start: "top 80%" } });
       gsap.from(".cs-prob-2", { x: 50, autoAlpha: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: ".cs-two", start: "top 80%" } });
 
-      // Steps: line draws across, each step lights up as you reach it
-      gsap.from(".cs-step-line", { scaleX: 0, transformOrigin: "left center", ease: "none", scrollTrigger: { trigger: ".cs-steps", start: "top 75%", end: "bottom 60%", scrub: true } });
-      gsap.from(".cs-step", { y: 20, autoAlpha: 0, duration: 0.6, ease: "power3.out", stagger: 0.18, scrollTrigger: { trigger: ".cs-steps", start: "top 78%" } });
+      // The next three scenes (steps, pull quote, pinned "At a glance") only
+      // exist on the full layout; the lighter website pages skip them.
+      if (!isWebsite) {
+        // Steps: line draws across, each step lights up as you reach it
+        gsap.from(".cs-step-line", { scaleX: 0, transformOrigin: "left center", ease: "none", scrollTrigger: { trigger: ".cs-steps", start: "top 75%", end: "bottom 60%", scrub: true } });
+        gsap.from(".cs-step", { y: 20, autoAlpha: 0, duration: 0.6, ease: "power3.out", stagger: 0.18, scrollTrigger: { trigger: ".cs-steps", start: "top 78%" } });
 
-      // Pull quote reveals word by word
-      gsap.from(".cs-pull-word", { autoAlpha: 0, y: 12, duration: 0.5, ease: "power2.out", stagger: 0.05, scrollTrigger: { trigger: ".cs-pull", start: "top 82%" } });
+        // Pull quote reveals word by word
+        gsap.from(".cs-pull-word", { autoAlpha: 0, y: 12, duration: 0.5, ease: "power2.out", stagger: 0.05, scrollTrigger: { trigger: ".cs-pull", start: "top 82%" } });
 
-      // "At a glance" facts card stays pinned while the text scrolls (desktop)
-      if (desktop) {
-        ScrollTrigger.create({
-          trigger: ".cs-side",
-          start: "top 15%",
-          endTrigger: ".cs-side",
-          end: "bottom 85%",
-          pin: ".cs-glance",
-          pinSpacing: false,
-        });
+        // "At a glance" facts card stays pinned while the text scrolls (desktop)
+        if (desktop) {
+          ScrollTrigger.create({
+            trigger: ".cs-side",
+            start: "top 15%",
+            endTrigger: ".cs-side",
+            end: "bottom 85%",
+            pin: ".cs-glance",
+            pinSpacing: false,
+          });
+        }
       }
 
       // Inside the app (layout B): the step whose screen is nearest the middle
@@ -197,31 +211,34 @@ export default function CaseStudy({ slug }: { slug: string }) {
         </div>
       </section>
 
-      {/* Problem / What I did */}
+      {/* 01 / 02 — "The problem" + "What I did" on the full layout, or the
+          lighter "The work" + "What I built" on the website pages. */}
       <section className="px-5 py-[60px] md:px-10 md:py-[88px]">
         <div className="cs-two mx-auto grid max-w-[1200px] gap-7 md:grid-cols-2 md:gap-14">
           <div className="cs-prob-1">
             <span className={num}>01</span>
             <h3 className="mt-2.5 mb-3.5 font-serif text-[32px] font-bold leading-none md:text-[40px]">
-              The problem
+              {isWebsite ? "The work" : "The problem"}
             </h3>
             <p className="m-0 text-[18px] leading-[1.65]">
-              {cs.problem}
+              {isWebsite ? cs.work : cs.problem}
             </p>
           </div>
           <div className="cs-prob-2">
             <span className={num}>02</span>
             <h3 className="mt-2.5 mb-3.5 font-serif text-[32px] font-bold leading-none md:text-[40px]">
-              What I did
+              {isWebsite ? "What I built" : "What I did"}
             </h3>
             <p className="m-0 text-[18px] leading-[1.65]">
-              {cs.whatIDid}
+              {isWebsite ? cs.built : cs.whatIDid}
             </p>
           </div>
         </div>
       </section>
 
-      {/* How it works */}
+      {/* How it works + At a glance — full layout only */}
+      {!isWebsite && (
+      <>
       <section className="px-5 py-[60px] md:px-10 md:py-[88px]">
         <div className="mx-auto max-w-[1200px]">
           <div className="mb-7 flex flex-col gap-3 md:mb-11">
@@ -232,7 +249,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
           </div>
           <div className="cs-steps relative grid gap-5 md:grid-cols-4">
             <span className="cs-step-line absolute left-[23px] top-0 bottom-0 w-px bg-lilac md:inset-x-0 md:left-0 md:top-[23px] md:h-px md:w-auto" />
-            {cs.steps.map((s) => (
+            {cs.steps?.map((s) => (
               <div key={s.n} className="cs-step relative flex flex-col gap-3 pl-16 md:pl-0">
                 <span className="absolute left-0 top-0 inline-flex h-[46px] w-[46px] items-center justify-center rounded-full border border-lilac bg-white font-serif text-xl font-bold text-plum md:static">
                   {s.n}
@@ -290,13 +307,22 @@ export default function CaseStudy({ slug }: { slug: string }) {
               className={
                 cs.pullQuote
                   ? ""
-                  : "grid gap-x-10 gap-y-2 md:grid-cols-3 md:items-start"
+                  : `grid gap-x-10 md:items-start ${
+                      cs.glance?.length === 4
+                        ? "gap-y-8 md:grid-cols-2"
+                        : "gap-y-2 md:grid-cols-3"
+                    }`
               }
             >
-              {cs.glance.map((g, i, a) => (
+              {cs.glance?.map((g, i, a) => {
+                // The full-width 2x2 (4 items) lets the card's own padding set
+                // the top and bottom edges, so they stay equal; the other
+                // glances keep their per-row padding and dividers.
+                const twoByTwo = !cs.pullQuote && a.length === 4;
+                return (
                 <div
-                  key={g.s}
-                  className={`flex flex-col py-3.5 ${
+                  key={g.b}
+                  className={`flex flex-col ${twoByTwo ? "" : "py-3.5"} ${
                     cs.pullQuote
                       ? i === 0
                         ? "border-y border-ink/10"
@@ -313,7 +339,8 @@ export default function CaseStudy({ slug }: { slug: string }) {
                     {g.s}
                   </span>
                 </div>
-              ))}
+                );
+              })}
             </div>
             {cs.glanceNote && (
               <span className="text-[13px] text-muted">{cs.glanceNote}</span>
@@ -321,19 +348,27 @@ export default function CaseStudy({ slug }: { slug: string }) {
           </div>
         </div>
       </section>
+      </>
+      )}
 
-      {/* 05 — Inside the app (layout B, sticky steps). On laptop the left
-          column lists every screen as a step and stays pinned; the active step
-          follows the screen nearest the middle of the viewport and a bar below
-          fills with scroll progress. On phone nothing is sticky: each step sits
-          directly above its own screen. Works for any number of screens. */}
+      {/* 05 (full) / 03 (website) — the screens (layout B, sticky steps). On
+          laptop the left column lists every screen as a step and stays pinned;
+          the active step follows the screen nearest the middle of the viewport
+          and a bar below fills with scroll progress. On phone nothing is
+          sticky: each step sits directly above its own screen. Works for any
+          number of screens. */}
       <section className="cs-screens px-5 py-[60px] md:px-10 md:py-[88px]">
         <div className="mx-auto max-w-[1200px]">
           <div className="mb-7 flex flex-col gap-2.5 md:mb-10">
-            <span className={num}>05</span>
+            <span className={num}>{screensNum}</span>
             <h2 className="m-0 font-serif text-[40px] font-bold leading-none md:text-[64px]">
-              Inside the app
+              {screensHeading}
             </h2>
+            {cs.screensIntro && (
+              <p className="m-0 mt-1.5 text-[18px] leading-[1.65]">
+                {cs.screensIntro}
+              </p>
+            )}
           </div>
 
           <div className="md:grid md:grid-cols-[340px_1fr] md:items-start md:gap-14">
@@ -451,7 +486,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
       <section className="px-5 py-[60px] md:px-10 md:py-[88px]">
         <div className="mx-auto max-w-[1200px]">
           <div className="mb-7 flex flex-col gap-3 md:mb-11">
-            <span className={num}>06</span>
+            <span className={num}>{resultNum}</span>
             <h2 className="m-0 font-serif text-[44px] font-bold leading-[1.02] md:text-[72px]">
               The result
             </h2>
@@ -494,13 +529,16 @@ export default function CaseStudy({ slug }: { slug: string }) {
             )}
 
             {(() => {
-              // The chain ends at codeselah.com, which has no detail page —
-              // it's this site, so that one points home.
-              const href = CASE_STUDIES[next.slug]
-                ? `/work/${next.slug}`
-                : next.slug === "codeselah"
-                  ? "/"
+              // The chain ends at the last project (Syncurio), which sends you
+              // back to all work rather than wrapping round to the first.
+              const isLast =
+                PROJECTS[PROJECTS.length - 1].slug === slug;
+              const href = isLast
+                ? "/work"
+                : CASE_STUDIES[next.slug]
+                  ? `/work/${next.slug}`
                   : null;
+              const label = isLast ? "All work" : next.title;
               const inner = (
                 <>
                   <div className="flex flex-col gap-2">
@@ -508,7 +546,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
                       Next project
                     </span>
                     <span className="font-serif text-[38px] font-bold leading-none md:text-[72px]">
-                      {next.title}
+                      {label}
                     </span>
                   </div>
                   <span className="inline-flex h-16 w-16 flex-none items-center justify-center rounded-full border border-ink/[.18] text-xl">

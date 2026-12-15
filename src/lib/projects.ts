@@ -140,29 +140,32 @@ const ALL_PROJECTS: Project[] = [
     slug: "codeselah",
     title: "codeselah.com",
     client: "This site",
-    type: "Design + build",
+    type: "Website",
     year: "2026",
-    line: "Designed and built from scratch, with scroll animations, a custom cursor and a lot of lilac.",
+    line: "My own portfolio: designed from a blank page, then built in Next.js with scroll-driven motion.",
     tags: ["Next.js", "GSAP", "Design"],
     cat: "Websites",
+    assets: "codeselah",
   },
   {
     slug: "talenttent",
     title: "TalentTent",
     type: "Website",
     year: "2025–2026",
-    line: "WordPress page building and site maintenance for a recruitment and talent management agency, through Oh Blimey Marketing Agency.",
-    tags: ["WordPress"],
+    line: "WordPress build work for a recruitment company that hires at volume for regulated industries.",
+    tags: ["WordPress", "Breakdance", "Front-end"],
     cat: "Websites",
+    assets: "talenttent",
   },
   {
     slug: "syncurio",
     title: "Syncurio",
     type: "Website",
     year: "2025–2026",
-    line: "WordPress page building and site maintenance for a care home management software company, through Oh Blimey Marketing Agency.",
-    tags: ["WordPress"],
+    line: "WordPress build work for a care home HR system that brings rostering, payroll and time tracking together.",
+    tags: ["WordPress", "Front-end"],
     cat: "Websites",
+    assets: "syncurio",
   },
 ];
 
@@ -195,6 +198,10 @@ const COVERS: Record<string, Cover> = {
   "saas-pricing-calculator": { src: "04-price-sensitivity-chart.png", w: 1388, h: 785 },
   "lead-gen-quiz": { src: "01-quiz-question.png", w: 1560, h: 892 },
   "orygoai-auth": { src: "03-home.png", w: 1560, h: 626 },
+  // The three website projects: cover style A, the framed home/hero screen.
+  codeselah: { src: "01-home-hero.png", w: 1500, h: 675 },
+  talenttent: { src: "01-hero.png", w: 1500, h: 795 },
+  syncurio: { src: "01-hero.png", w: 1500, h: 761 },
 };
 
 /** The cover for a project, or null where Glory has no screens yet. */

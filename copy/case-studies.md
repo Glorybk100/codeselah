@@ -260,5 +260,10 @@ Work page card line (replaces the old one): Lets people track the activities tha
 
 ---
 
-## codeselah.com, TalentTent, Syncurio
-No screens yet: keep their Work cards as they are (copy in `site-copy-final.md`). They get no detail page for now. Their cards are not clickable, or link to the live site where one exists.
+## 9, 10 and 11. codeselah.com, Talent Tent and Syncurio
+These three live in their own file: `copy/website-pages.md`. codeselah uses the same full page as the case studies here; Talent Tent and Syncurio use a lighter one. Keep them out of this file.
+
+The chain ends: Authentication (OrygoAI) → codeselah.com → Talent Tent → Syncurio → back to all work.
+
+### Still needed
+- Nothing. All eleven projects have final copy.

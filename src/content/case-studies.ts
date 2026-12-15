@@ -15,14 +15,34 @@ export type CaseStudy = {
   title: string;
   line: string;
   facts: Fact[];
-  problem: string;
-  whatIDid: string;
-  steps: Step[];
-  glance: Stat[];
+  /**
+   * The layout. Left out (the default) is the full product case study:
+   * Hero → 01 The problem → 02 What I did → 03 How it works → 04 At a glance →
+   * 05 Inside the site → 06 The result. "website" is the lighter build-job
+   * page: Hero → 01 The work → 02 What I built → 03 A look at the site →
+   * 04 The result, with no numbered steps, "At a glance", numbers or quote.
+   */
+  kind?: "website";
+  /** Full layout: 01 The problem. */
+  problem?: string;
+  /** Full layout: 02 What I did. */
+  whatIDid?: string;
+  /** Full layout: 03 How it works. */
+  steps?: Step[];
+  /** Full layout: 04 At a glance. */
+  glance?: Stat[];
   /** A small line under the "At a glance" card, where the copy has one. */
   glanceNote?: string;
   /** Only the AI Program Importer has a pull quote. */
   pullQuote?: string;
+  /** Heading for the screens section (full layout). Default "Inside the app". */
+  screensTitle?: string;
+  /** Website layout: 01 The work. */
+  work?: string;
+  /** Website layout: 02 What I built. */
+  built?: string;
+  /** Website layout: the intro line under "A look at the site". */
+  screensIntro?: string;
   /** Left out where the copy says "no numbers row". */
   resultNumbers?: Stat[];
   resultLine: string;
@@ -419,5 +439,82 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       name: "Davide Petruzzi",
       org: "OrygoAI",
     },
+  },
+
+  // codeselah.com — this site. Uses the full case study layout (no pull quote,
+  // no numbers row and no client quote). Copy: copy/website-pages.md.
+  codeselah: {
+    label: "Case study · Website",
+    title: "codeselah.com",
+    line: "The site you're on now. Designed from a blank page and built from scratch, so the work speaks before I do.",
+    facts: [
+      ["Client", "Me"],
+      ["Role", "Design + build"],
+      ["Stack", "Next.js, TypeScript, Tailwind, GSAP"],
+      ["Result", "The site you're reading"],
+    ],
+    problem:
+      "My old site was one long page that said very little. It looked like a template, it showed no personality, and it gave clients no real reason to trust me with their product. A portfolio is often the first thing a client opens, and mine was doing the opposite of its job.",
+    whatIDid:
+      "I started with the design, not the code. Colours, type and layout first, then page by page until the whole site held together. Only then did I build it: Next.js and TypeScript, Tailwind for styling, GSAP and Lenis for the motion, MDX for the blog, and Resend behind the contact form.",
+    steps: [
+      { n: "1", h: "Design first", p: "Every page drawn and agreed before a single component was written." },
+      { n: "2", h: "One system", p: "One palette, one pair of fonts and one set of section headers across the site." },
+      { n: "3", h: "Motion with a reason", p: "Things move as you scroll, so the page unfolds instead of dumping itself on you." },
+      { n: "4", h: "Easy to add to", p: "Blog posts are MDX files in the repo, so writing a post is writing a file." },
+    ],
+    glance: [
+      { b: "8+", s: "pages" },
+      { b: "1", s: "design system" },
+      { b: "Next.js + GSAP", s: "the stack" },
+      { b: "MDX", s: "the blog" },
+    ],
+    screensTitle: "Inside the site",
+    resultLine:
+      "A site that looks like me and does its job: a client can see the work, understand how I build and get in touch in under a minute. It keeps growing as I add to it.",
+  },
+
+  // Talent Tent — a WordPress build job, so the lighter "website" layout.
+  // Never say Glory designed it or built the whole site. No client quote.
+  talenttent: {
+    kind: "website",
+    label: "Case study · Website",
+    title: "Talent Tent",
+    line: "WordPress build work for a recruitment company that hires at volume for financial services, utilities and travel.",
+    facts: [
+      ["Client", "Talent Tent"],
+      ["Role", "Development, for Oh Blimey"],
+      ["Stack", "WordPress, Breakdance"],
+      ["Live", "talenttent.co.uk"],
+    ],
+    work:
+      "Talent Tent came through Oh Blimey, an agency I build for. They owned the client and the direction. I was the developer behind it, building the pages they'd planned. I was also responsible for some of the maintenance work.",
+    built:
+      "Pages and sections across the site, in WordPress with the Breakdance builder, built to match the brand's bold type and colour. A few of them are below.",
+    screensIntro: "A few of the sections, taken from one of the pages.",
+    resultLine:
+      "Sections that hold the brand's loud type and colour without getting in the way of the words.",
+  },
+
+  // Syncurio — same lighter "website" layout as Talent Tent. The results-table
+  // numbers are Syncurio's own and live inside the screenshot only, never here.
+  syncurio: {
+    kind: "website",
+    label: "Case study · Website",
+    title: "Syncurio",
+    line: "WordPress build work for a care home HR system that brings rostering, payroll and time tracking into one place.",
+    facts: [
+      ["Client", "Syncurio"],
+      ["Role", "Development, for Oh Blimey"],
+      ["Stack", "WordPress"],
+      ["Live", "syncurio.co.uk"],
+    ],
+    work:
+      "Syncurio also came through Oh Blimey. Same way of working: they set the brief and I built the page, section by section.",
+    built:
+      "Pages and sections across the site, in WordPress, built to match the brand's navy and orange. A few of them are below.",
+    screensIntro: "A few of the sections, taken from one of the pages.",
+    resultLine:
+      "Pages that stay readable however long they run, from the first promise to the last question.",
   },
 };

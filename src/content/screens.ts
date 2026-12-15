@@ -64,6 +64,31 @@ export const SCREENS: Record<string, Screen[]> = {
     { src: "/projects-trim/orygoai-auth/02-sign-in-filled.png", title: "Clear, simple forms", caption: "Labels that stay visible, plus password reset and account creation in the same place." },
     { src: "/projects-trim/orygoai-auth/03-home.png", title: "Straight into the app", caption: "Once signed in, people land right where they can start searching." },
   ],
+  codeselah: [
+    { src: "/projects-trim/codeselah/01-home-hero.png", title: "The first thing you see", caption: "A full-width name, my photo cut into the type, and one line that says who I build for." },
+    { src: "/projects-trim/codeselah/02-selected-work.png", title: "Work that leads with the outcome", caption: "Each project shows the result first, then the stack, then a way in." },
+    { src: "/projects-trim/codeselah/03-work-page.png", title: "Everything, filterable", caption: "All eleven projects in one grid, filtered by the kind of work." },
+    { src: "/projects-trim/codeselah/04-about.png", title: "The person behind it", caption: "The about page opens with a photo and the parts of me that aren't code." },
+    { src: "/projects-trim/codeselah/05-how-i-work.png", title: "How working together goes", caption: "Four steps from first message to launch, so nobody has to guess." },
+    { src: "/projects-trim/codeselah/06-dance.png", title: "Dance, properly", caption: "Styles, favourite choreographers and the routines I've learned, with the real videos." },
+    { src: "/projects-trim/codeselah/07-off-screen.png", title: "Off the keyboard", caption: "Books, languages and K-dramas, on a shelf and three cards rather than a wall of text." },
+  ],
+  talenttent: [
+    { src: "/projects-trim/talenttent/01-hero.png", title: "The hero", caption: "Big type, a single clear promise and two ways in." },
+    { src: "/projects-trim/talenttent/02-problems.png", title: "Problems in four columns", caption: "Each column names a hiring problem and answers it in two short paragraphs." },
+    { src: "/projects-trim/talenttent/03-outcomes.png", title: "Outcomes, then a statement", caption: "Three highlighted outcomes above one wide line about the industries they serve." },
+    { src: "/projects-trim/talenttent/04-sectors.png", title: "Sector cards", caption: "An illustration, a sector and the roles they recruit for, three across." },
+    { src: "/projects-trim/talenttent/05-case-study.png", title: "A case study with a quote", caption: "A client quote beside an illustration, with a link through to the full story." },
+    { src: "/projects-trim/talenttent/06-footer.png", title: "The footer", caption: "Links, contact details and the REC membership badge." },
+  ],
+  syncurio: [
+    { src: "/projects-trim/syncurio/01-hero.png", title: "The hero", caption: "One promise, one supporting line and one button." },
+    { src: "/projects-trim/syncurio/02-problem.png", title: "The problem, in their words", caption: "Short lines about where the time goes, beside a photo in the brand's hexagon shape." },
+    { src: "/projects-trim/syncurio/03-features.png", title: "Six features", caption: "A card each for rostering, payroll, time and attendance, absence, compliance and support." },
+    { src: "/projects-trim/syncurio/04-impact.png", title: "The results table", caption: "What changed on the left, the result on the right." },
+    { src: "/projects-trim/syncurio/05-demo.png", title: "Book a demo", caption: "A dark panel with three ways to get in touch and three reasons to bother." },
+    { src: "/projects-trim/syncurio/06-faqs.png", title: "FAQs", caption: "The questions a care home manager actually asks, answered plainly." },
+  ],
 };
 
 /**
