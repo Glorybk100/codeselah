@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { getPublicImageSize } from "./imageSize";
 
 const BLOG_DIR = path.join(process.cwd(), "content", "blog");
 
@@ -15,6 +16,9 @@ export type PostMeta = {
   readTime: string;
   excerpt: string;
   cover?: string;
+  coverAlt?: string;
+  coverWidth?: number;
+  coverHeight?: number;
   featured?: boolean;
 };
 
@@ -27,21 +31,35 @@ function read(slug: string): Post {
   const raw = fs.readFileSync(path.join(BLOG_DIR, `${slug}.mdx`), "utf8");
   const { data, content } = matter(raw);
   const date = new Date(data.date).toISOString();
+  // Posts may carry either the older `tag`/`readTime` fields or the newer
+  // `tags`/`readingTime` ones. Map both onto the single fields the UI uses,
+  // rather than touching the frontmatter in the posts.
+  const tag = data.tag ?? (Array.isArray(data.tags) ? data.tags[0] : data.tags);
+  const readTime = data.readTime ?? data.readingTime;
+  const coverSize = data.cover ? getPublicImageSize(data.cover) : undefined;
   return {
     slug,
     title: data.title,
     date,
     dateLabel: label(date),
-    tag: data.tag,
-    readTime: data.readTime,
+    tag,
+    readTime,
     excerpt: data.excerpt ?? "",
     cover: data.cover,
+    coverAlt: data.coverAlt,
+    coverWidth: coverSize?.width,
+    coverHeight: coverSize?.height,
     featured: data.featured ?? false,
     content,
   };
 }
 
-export function getAllPosts(): Post[] {
+// These three read the filesystem. Under `cacheComponents`, uncached I/O at
+// render time forces the route to render dynamically, which breaks next/image
+// during prerender. Marking them `"use cache"` lets the blog routes prerender
+// statically, the way the rest of the site does.
+export async function getAllPosts(): Promise<Post[]> {
+  "use cache";
   return fs
     .readdirSync(BLOG_DIR)
     .filter((f) => f.endsWith(".mdx"))
@@ -49,14 +67,16 @@ export function getAllPosts(): Post[] {
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
-export function getPostSlugs(): string[] {
+export async function getPostSlugs(): Promise<string[]> {
+  "use cache";
   return fs
     .readdirSync(BLOG_DIR)
     .filter((f) => f.endsWith(".mdx"))
     .map((f) => f.replace(/\.mdx$/, ""));
 }
 
-export function getPost(slug: string): Post | undefined {
+export async function getPost(slug: string): Promise<Post | undefined> {
+  "use cache";
   try {
     return read(slug);
   } catch {

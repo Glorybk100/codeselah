@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { getAllPosts } from "@/lib/posts";
 import Shot from "@/components/ui/Shot";
 import Pill from "@/components/ui/Pill";
@@ -9,9 +10,13 @@ export const metadata: Metadata = {
   description: "On building, AI, startups and tech.",
 };
 
-export default function BlogPage() {
-  const posts = getAllPosts();
+export default async function BlogPage() {
+  const posts = await getAllPosts();
   const featured = posts.find((p) => p.featured) ?? posts[0];
+  const featuredPortrait =
+    !!featured.coverWidth &&
+    !!featured.coverHeight &&
+    featured.coverHeight > featured.coverWidth;
 
   return (
     <main>
@@ -30,7 +35,39 @@ export default function BlogPage() {
             href={`/blog/${featured.slug}`}
             className="grid items-center gap-7 rounded-[24px] border border-ink/[.05] bg-white p-4 shadow-[0_18px_50px_rgba(46,31,71,.07)] transition-transform duration-300 hover:-translate-y-1 md:grid-cols-[1.2fr_1fr] md:gap-10"
           >
-            <Shot label="Cover" className="aspect-[16/10] !shadow-none" />
+            {featured.cover ? (
+              featuredPortrait ? (
+                // A tall cover photo: crop to a tidy card image.
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[16px]">
+                  <Image
+                    src={featured.cover}
+                    alt={featured.coverAlt ?? featured.title}
+                    fill
+                    sizes="(min-width: 768px) 640px, 100vw"
+                    quality={90}
+                    unoptimized
+                    priority
+                    className="object-cover"
+                  />
+                </div>
+              ) : (
+                // Wide cover art: show it whole.
+                <Image
+                  src={featured.cover}
+                  alt={featured.coverAlt ?? featured.title}
+                  width={featured.coverWidth ?? 0}
+                  height={featured.coverHeight ?? 0}
+                  sizes="(min-width: 768px) 640px, 100vw"
+                  quality={90}
+                  unoptimized
+                  priority
+                  className="h-auto w-full rounded-[16px]"
+                  style={{ width: "100%", height: "auto" }}
+                />
+              )
+            ) : (
+              <Shot label="Cover" className="aspect-[16/10] !shadow-none" />
+            )}
             <div className="flex flex-col gap-4 md:pr-6">
               <Pill soft>Featured · {featured.tag}</Pill>
               <h2 className="m-0 font-serif text-[34px] font-bold leading-[1.02] md:text-[58px]">

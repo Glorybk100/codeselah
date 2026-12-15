@@ -1,0 +1,86 @@
+---
+title: "How I built an AI tool that reads training plans"
+slug: "how-i-built-an-ai-tool-that-reads-training-plans"
+date: "2026-12-16"
+excerpt: "Three decisions that mattered more than the code: how the document gets read, where the rules stop, and reading the same page more than once."
+cover: "/blog/post3/p3-cover.jpeg"
+coverAlt: "How I built an AI tool that reads training plans"
+tags: ["AI", "document extraction", "JustGains"]
+readingTime: "5 min"
+---
+
+Coaches write training programs in documents. PDFs, spreadsheets, a doc someone typed years ago. Getting one of those into an app means someone sits down and types it all in again: every week, every day, every exercise, every set and rep.
+
+![A training plan page: columns for weeks, rows for exercises, notes squeezed into the margin](/blog/post3/plan-page.png)
+
+I've done it by hand. A single program can take hours, and a big one can take days.
+
+So I designed and built a tool at JustGains that takes the document and turns it into a finished program in the app. More than 70 programs have come through it. I'm not going to walk through the code, partly because it isn't mine to publish and partly because the code isn't the interesting part. The decisions are.
+
+![The importer, mid-run](/blog/post3/importer.png)
+
+## Layout is information
+
+The first real decision was about how the document gets read.
+
+The obvious route is to pull the text out. Extract it as raw text, or as markdown, hand that to the model, done. I tried that, and the output wasn't right often enough.
+
+The reason is simple once you see it. In a training plan, the layout *is* information. A column tells you these numbers belong to Wednesday. A row tells you this is the same exercise across four weeks. A heading tells you the next block is a warm-up and not the session. Pull the text out and you keep the words but throw away everything the page was telling you by where it put them.
+
+![The same page as a wall of extracted text, and as the grid a person sees](/blog/post3/layout-is-information.png)
+
+So the model reads the page as a picture instead. It sees what a person sees: the table, the columns, the grouping, the little note squeezed into the margin. That one change did more for accuracy than anything else I tried, because the model was finally being given the whole message instead of a transcript of it.
+
+It's worth keeping in mind generally. When you hand a document to a model, ask what you're throwing away in the handover.
+
+## Rules first, AI for the rest
+
+The second decision is the one I'd defend hardest.
+
+Coaches write in shorthand, and there is a lot of it. Notation for sets and reps, for intensity, for tempo, for rest, for how an exercise pairs with another one. Much of it is standard enough to pin down, so I wrote deterministic rules for it. This notation means this.
+
+I can't cover all of it. Nobody could. Coaches invent their own shorthand, and some plans are written in a private language the coach alone fully understands. So anything the rules don't catch gets handed to the AI to interpret, and that has helped a lot.
+
+![Most of the shorthand goes through deterministic rules; what they don't catch is handed to the AI](/blog/post3/rules-first.png)
+
+That order matters. Rules first, AI as the fallback.
+
+Most people building with AI do it the other way round: give everything to the model and hope. The trouble is that the parts of a training plan that must not be wrong are the numbers, and numbers are exactly where you want certainty rather than a good guess. Deterministic code keeps the figures accurate and holds the output to a proper shape. The model is used where judgement is genuinely needed, which is reading a human being's handwriting of an idea.
+
+## Read it more than once
+
+The third decision: don't rely on a single read.
+
+![Several reads of the same page, combined into one result](/blog/post3/read-it-twice.png)
+
+The tool doesn't look at a page once and accept the answer. It reads it more than once, and the results get combined, so something missed on one pass gets picked up on another. There's a lot of that sort of thing in the importer, quiet redundancy in the places where a miss would be expensive.
+
+It costs more and it's slower. It's also the difference between a tool people trust and a tool people double-check.
+
+## Why it's accurate, honestly
+
+I want to be careful here, because there's a version of this story that overclaims.
+
+The team still checks the output. They check it far less than before, and that's the win, but it isn't zero and I won't pretend it is.
+
+What I can say is that the importer doesn't make the mistakes I used to make. When I entered programs by hand, late, on a program that went on for pages, I'd mistype a number or put a set in the wrong week. Not because I didn't care, because I was tired and it was long. Deterministic rules don't get tired on page 40. Between that and reading each page more than once, the output comes out more consistent than a person doing the same job at the same speed.
+
+Some plans are still harder than others. A clean, standard PDF is straightforward. Then there's the plan where only the coach knows what they meant, and those are the ones that keep the work interesting.
+
+## How I knew it worked
+
+![The same program, built out in the app](/blog/post3/finished-program.png)
+
+No dramatic moment. I tested a lot, and I compared the output program against the original, over and over, until they matched.
+
+That's the whole method. With anything that reads documents, your confidence can only come from comparing what came out with what went in, enough times that you stop being surprised.
+
+## What I'd take to another project
+
+Three things, and none of them are about training plans:
+
+1. **Work out what the document is telling you through its layout, and don't throw that away** in the handover to the model.
+2. **Use rules where you can be certain and AI where you can't.** Numbers want certainty. Interpretation wants judgement.
+3. **Read important things more than once**, and combine the results.
+
+That's most of what makes the difference between a demo that impresses and a tool people quietly rely on.

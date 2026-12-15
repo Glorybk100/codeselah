@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypeSlug from "rehype-slug";
 import { getAllPosts, getPost, getPostSlugs, getHeadings } from "@/lib/posts";
@@ -9,8 +10,8 @@ import Pill from "@/components/ui/Pill";
 import PostBody from "@/components/blog/PostBody";
 import { mdxComponents } from "@/components/blog/mdxComponents";
 
-export function generateStaticParams() {
-  return getPostSlugs().map((slug) => ({ slug }));
+export async function generateStaticParams() {
+  return (await getPostSlugs()).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -19,7 +20,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = await getPost(slug);
   if (!post) return { title: "Notes · Glory" };
   return { title: `${post.title} · Glory`, description: post.excerpt };
 }
@@ -40,11 +41,14 @@ export default function BlogPostPage({
 
 async function Article({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = getPost(slug) ?? getAllPosts()[0];
+  const all = await getAllPosts();
+  const post = (await getPost(slug)) ?? all[0];
   const headings = getHeadings(post.content);
-  const more = getAllPosts()
-    .filter((p) => p.slug !== post.slug)
-    .slice(0, 2);
+  const more = all.filter((p) => p.slug !== post.slug).slice(0, 2);
+  const coverPortrait =
+    !!post.coverWidth &&
+    !!post.coverHeight &&
+    post.coverHeight > post.coverWidth;
 
   return (
     <>
@@ -62,7 +66,29 @@ async function Article({ params }: { params: Promise<{ slug: string }> }) {
             <span>·</span>
             <span>{post.readTime}</span>
           </div>
-          <Shot label="Cover" className="aspect-[16/7] w-full" />
+          {post.cover ? (
+            // Cover sits straight on the paper background — no frame, alpha
+            // kept, served unoptimized so it isn't recompressed. Wide cover art
+            // fills the column; a tall cover photo is capped and centred.
+            <Image
+              src={post.cover}
+              alt={post.coverAlt ?? post.title}
+              width={post.coverWidth ?? 0}
+              height={post.coverHeight ?? 0}
+              sizes={coverPortrait ? "(min-width: 768px) 460px, 80vw" : "(min-width: 768px) 1200px, 100vw"}
+              quality={90}
+              unoptimized
+              priority
+              className={
+                coverPortrait
+                  ? "h-auto w-full max-w-[460px] rounded-[20px]"
+                  : "h-auto w-full"
+              }
+              style={{ width: "100%", height: "auto" }}
+            />
+          ) : (
+            <Shot label="Cover" className="aspect-[16/7] w-full" />
+          )}
         </div>
       </section>
 
