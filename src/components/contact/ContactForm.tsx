@@ -34,7 +34,10 @@ export default function ContactForm() {
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status === "sending") return;
-    const data = new FormData(e.currentTarget);
+    // Keep a reference to the form: after the await, React has nulled out
+    // e.currentTarget, so reading it later (e.g. .reset()) would throw.
+    const form = e.currentTarget;
+    const data = new FormData(form);
     setStatus("sending");
     setErrorMsg("");
     try {
@@ -53,7 +56,7 @@ export default function ContactForm() {
         throw new Error(j.error ?? "Something went wrong.");
       }
       setStatus("sent");
-      e.currentTarget.reset();
+      form.reset();
     } catch (err) {
       setStatus("error");
       setErrorMsg(err instanceof Error ? err.message : "Something went wrong.");
